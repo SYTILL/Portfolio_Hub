@@ -71,10 +71,8 @@
 .log .tiles dd{margin:0;font-size:28px;line-height:1;color:var(--gold);font-variant-numeric:lining-nums tabular-nums}
 .log .tiles dt{font-size:13px;line-height:1.3;color:var(--sub)}
 .log .asof{margin:-8px 0 0;font-size:13px;font-style:italic;color:var(--muted)}
-.log .blk{display:grid;gap:5px}
-.log .blk h3{margin:0;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-.log .blk h3::after{content:"";flex:1;height:1px;background:var(--line-soft)}
-.log .blk p{margin:0;font-size:16.5px;line-height:1.55}
+.log .hook{margin:0;display:grid;gap:4px;font-size:16.5px;line-height:1.45}
+.log .hook b{font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .log .shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .log .shots img{display:block;height:130px;width:auto;flex:none;border:1px solid var(--line);background:#05080f}
 .log .shots.phone img{border-radius:14px;padding:4px}
@@ -146,3 +144,63 @@
 /* in the log the map is scenery: no constellation or star names behind the cards */
 .cs.is-log .lbl-layer{opacity:0}
 .lbl-layer{transition:opacity calc(.5s / var(--spd,1)) ease}
+
+/* a project with no box: text on the sky like the intro on one side, the screenshots on the other */
+.log .proj{width:100%;display:grid;gap:28px 56px;align-items:center}
+.log .p-text{display:grid;gap:14px;justify-items:start;max-width:540px;min-width:0}
+.log .p-text h2{margin:-4px 0 0;font-weight:400;font-size:clamp(48px,5.6vw,80px);line-height:.95;letter-spacing:-.01em;text-shadow:0 0 24px #000}
+.log .p-text .lede{margin:0;font-size:clamp(18px,1.7vw,21px)}
+.log .p-text .eyebrow{letter-spacing:.2em}
+.log .p-text .status{font-style:normal;text-shadow:0 0 8px #000}
+.log .p-text .status::before{box-shadow:none}
+.log .p-text .facts{margin:10px 0 0;gap:12px 28px}
+.log .p-text .facts dd{font-size:34px}
+.log .p-text .facts dt{font-size:14px}
+.log .p-text .asof{margin:-6px 0 0;font-style:normal;text-shadow:0 0 8px #000}
+.log .p-text .hook{margin:6px 0 0;display:grid;gap:4px;padding-left:14px;border-left:1px solid var(--gold);font-size:16.5px;line-height:1.45;text-shadow:0 0 10px #000}
+.log .p-text .hook b{font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--gold)}
+.log .p-text .stack span{background:rgba(4,7,15,.55)}
+.log .p-text .links{margin-top:8px}
+.log .p-text .links .cta{padding:10px 16px;background:rgba(13,21,40,.7)}
+.log .p-text .tracks{width:min(440px,100%)}
+
+/* the viewfinder: corner marks, a horizon line, phones standing on it */
+.log .vf{perspective:1200px;position:relative;display:block;width:100%;height:clamp(300px,52vh,460px);padding:0;border:0;background:none;font:inherit;cursor:pointer}
+div.vf{cursor:default}
+.log .vf::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.75;
+  background:linear-gradient(var(--gold),var(--gold)) 0 0/18px 1px,linear-gradient(var(--gold),var(--gold)) 0 0/1px 18px,
+  linear-gradient(var(--gold),var(--gold)) 100% 0/18px 1px,linear-gradient(var(--gold),var(--gold)) 100% 0/1px 18px,
+  linear-gradient(var(--gold),var(--gold)) 0 100%/18px 1px,linear-gradient(var(--gold),var(--gold)) 0 100%/1px 18px,
+  linear-gradient(var(--gold),var(--gold)) 100% 100%/18px 1px,linear-gradient(var(--gold),var(--gold)) 100% 100%/1px 18px;background-repeat:no-repeat}
+.log .vf::after{content:"";position:absolute;left:6%;right:6%;bottom:19%;height:1px;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
+.log .vf img{position:absolute;bottom:19%;left:50%;display:block;width:auto;border-radius:clamp(14px,1.6vw,22px);border:4px solid #0b0f1a;
+  transform:rotateY(calc(var(--tx,0) * 32deg)) rotateX(calc(var(--ty,0) * -22deg));transform-origin:50% 50%;
+  box-shadow:calc(var(--tx,0) * -26px) 26px 30px -18px rgba(0,0,0,.95),0 2px 6px rgba(0,0,0,.6);
+  transition:translate calc(.35s / var(--spd,1)) cubic-bezier(.2,.8,.2,1),transform calc(.35s / var(--spd,1)) cubic-bezier(.2,.8,.2,1),box-shadow calc(.35s / var(--spd,1)) cubic-bezier(.2,.8,.2,1)}
+/* three screens of one size, evenly spaced, in order from left to right */
+.log .vf.phone img,.log .vf.poster img{height:62%}
+.log .vf.phone .i1,.log .vf.poster .i1{translate:-162% 0}
+.log .vf.phone .i2,.log .vf.poster .i2{translate:-50% 0}
+.log .vf.phone .i3,.log .vf.poster .i3{translate:62% 0}
+.log button.vf:hover .i1{translate:-162% -6px}
+.log button.vf:hover .i2{translate:-50% -6px}
+.log button.vf:hover .i3{translate:62% -6px}
+.log .vf.wide img{width:74%;height:auto;border-radius:8px;border-width:1px;border-color:rgba(255,255,255,.14);translate:-50% 0}
+@media (prefers-reduced-motion:reduce){.log .vf img{transition:none}}
+
+@media (min-width:1100px){
+  .log .proj{grid-template-columns:minmax(0,1fr) minmax(400px,540px)}
+  .log section:not(.r) .proj{grid-template-columns:minmax(400px,540px) minmax(0,1fr)}
+  .log section.r .vf{grid-column:1;grid-row:1}
+  .log section.r .p-text{grid-column:2;grid-row:1}
+  .log section:not(.r) .vf{grid-column:2;grid-row:1}
+  .log section:not(.r) .p-text{grid-column:1;grid-row:1}
+  .log .proj:not(:has(.vf)) .p-text{grid-column:1}
+  .log section.r .proj:not(:has(.vf)) .p-text{grid-column:2}
+  .log .p-text .facts{flex-wrap:nowrap}
+  .log-veil{background:linear-gradient(90deg,rgba(4,7,15,.72),rgba(4,7,15,0) 42%,rgba(4,7,15,0) 58%,rgba(4,7,15,.72))}
+}
+@media (max-width:1099px){
+  .log .vf{height:clamp(240px,40vh,340px)}
+  .log .p-text{max-width:620px}
+}

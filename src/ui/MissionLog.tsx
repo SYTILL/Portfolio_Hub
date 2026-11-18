@@ -12,48 +12,81 @@ const shotUrl = (project: string, file: string) => `${import.meta.env.BASE_URL}s
 const altOf = (project: string, file: string) => CASES[project]?.shots.find(s => s.file === file)?.alt ?? '';
 const isCat = (f: string): f is CatKey => (CAT_KEYS as string[]).includes(f);
 
+/**
+ * The screenshots with no box around them: four gold corner marks frame the spot like a viewfinder, and the phones stand on a
+ * faint horizon line with their shadows on it. The project's star sits just behind them. Opens the case study.
+ * With a mouse, each screen turns on its own to face the pointer (see faceThePointer) and its shadow slides the other way.
+ */
+function Viewfinder({ m }: { m: Mission }) {
+  const s = m.shots!;
+  const props = { className: `vf ${s.kind}` };
+  const imgs = s.files.slice(0, 3).map((f, i) => (
+    <img key={f} className={`i${i + 1}`} src={shotUrl(s.project, f)} alt={altOf(s.project, f)} loading="lazy" decoding="async" />
+  ));
+  return m.caseId
+    ? <button type="button" {...props} onClick={() => actions.openCase(m.caseId!)} aria-label={`Open the ${m.title} case study`}>{imgs}</button>
+    : <div {...props}>{imgs}</div>;
+}
+
+/** One project, laid out like the intro: text straight on the sky on one side, the screenshots on the other. */
 function Card({ m, no }: { m: Mission; no: number }) {
   return (
-    <article className="card chart">
-      <div className="m-head"><p className="m-no">Mission {String(no).padStart(2, '0')}</p><p className="m-meta">{m.meta}</p></div>
-      <h2>{m.title}</h2>
-      <p className="one">{m.one}</p>
-      <span className="status">{m.status}</span>
-      <dl className={`tiles${m.tiles.length === 3 ? ' three' : ''}`}>
-        {m.tiles.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}
-      </dl>
-      {m.asOf && <p className="asof">{m.asOf}</p>}
-      <div className="blk"><h3>{m.block.title}</h3><p>{m.block.body}</p></div>
-      {m.block2 && <div className="blk"><h3>{m.block2.title}</h3><p>{m.block2.body}</p></div>}
-      {m.shots && (
-        <div className={`shots ${m.shots.kind}`}>
-          {m.shots.files.map(f => <img key={f} src={shotUrl(m.shots!.project, f)} alt={altOf(m.shots!.project, f)} loading="lazy" decoding="async" />)}
+    <article className="proj">
+      {m.shots && <Viewfinder m={m} />}
+      <div className="p-text">
+        <p className="eyebrow">{String(no).padStart(2, '0')} · {m.meta.split(' · ').slice(1).join(' · ')}</p>
+        <h2>{m.title}</h2>
+        <p className="lede">{m.one}</p>
+        <span className="status">{m.status}</span>
+        <dl className="facts">
+          {m.tiles.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}
+        </dl>
+        {m.asOf && <p className="asof">{m.asOf}</p>}
+        {m.hook && <p className="hook"><b>Hardest problem</b>{m.hook}</p>}
+        {m.tracks && (
+          <ol className="tracks" aria-label="Selected tracks">
+            {m.tracks.map(id => {
+              const t = TRACK_BY_ID[id];
+              return <li key={id}><span className="no">{CATNO[id]}</span><span className="t">{t.name}</span><span className="g">{t.track!.genre} · {t.track!.length}</span></li>;
+            })}
+          </ol>
+        )}
+        {m.stack && <div className="stack">{m.stack.map(s => <span key={s}>{s}</span>)}</div>}
+        <div className="links">
+          {m.caseId && <button type="button" className="cta" onClick={() => actions.openCase(m.caseId!)}>Read the case study <span aria-hidden="true">→</span></button>}
+          {m.links.map(([l, url], i) => (
+            <a key={url} className={!m.caseId && i === 0 ? 'cta' : undefined} href={url} target="_blank" rel="noopener">{l} ↗</a>
+          ))}
         </div>
-      )}
-      {m.tracks && (
-        <ol className="tracks" aria-label="Selected tracks">
-          {m.tracks.map(id => {
-            const t = TRACK_BY_ID[id];
-            return <li key={id}><span className="no">{CATNO[id]}</span><span className="t">{t.name}</span><span className="g">{t.track!.genre} · {t.track!.length}</span></li>;
-          })}
-        </ol>
-      )}
-      {m.stack && <div className="stack">{m.stack.map(s => <span key={s}>{s}</span>)}</div>}
-      <div className="links">
-        {m.caseId && <button type="button" className="cta" onClick={() => actions.openCase(m.caseId!)}>Read the case file <span aria-hidden="true">→</span></button>}
-        {m.links.map(([l, url], i) => (
-          <a key={url} className={!m.caseId && i === 0 ? 'cta' : undefined} href={url} target="_blank" rel="noopener">{l} ↗</a>
-        ))}
       </div>
     </article>
   );
 }
 
+/**
+ * Turns every screenshot toward the pointer by its own angle: how far the pointer is from that screen's centre sets its
+ * --tx / --ty (-1..1, full turn at 450px away). Screens on either side of the pointer turn opposite ways.
+ * Only while the pointer is inside that screenshot frame; anywhere else the screens face straight ahead.
+ */
+function faceThePointer(root: HTMLElement, x: number, y: number) {
+  const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+  for (const vf of root.querySelectorAll<HTMLElement>('.vf')) {
+    const b = vf.getBoundingClientRect();
+    if (b.bottom < 0 || b.top > innerHeight) continue;
+    const inside = x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+    for (const img of vf.querySelectorAll<HTMLElement>('img')) {
+      const r = img.getBoundingClientRect();
+      img.style.setProperty('--tx', inside ? clamp((x - (r.left + r.width / 2)) / 450).toFixed(3) : '0');
+      img.style.setProperty('--ty', inside ? clamp((y - (r.top + r.height / 2)) / 450).toFixed(3) : '0');
+    }
+  }
+}
+
 const RAIL: [id: string, no: string, label: string][] = [
-  ['log-intro', '00', 'Log start'],
+  ['log-intro', '00', 'Intro'],
   ...MISSIONS.map((m, i): [string, string, string] => [`log-${m.id}`, String(i + 1).padStart(2, '0'), m.title]),
-  ['log-rest', String(MISSIONS.length + 1).padStart(2, '0'), 'The rest'],
-  ['log-end', '∗', 'Star map'],
+  ['log-rest', String(MISSIONS.length + 1).padStart(2, '0'), 'More projects'],
+  ['log-end', '∗', 'Map'],
 ];
 
 /**
@@ -86,9 +119,22 @@ export function MissionLog() {
       else actions.home();
     };
     onScroll();
-    el.addEventListener('scroll', onScroll, { passive: true });
+    // the screenshots face the pointer, each by its own angle (mouse only; re-aimed on scroll as they move under it)
+    let px = -1, py = -1;
+    const onPointer = (e: PointerEvent) => {
+      if (RM || e.pointerType !== 'mouse') return;
+      px = e.clientX; py = e.clientY;
+      faceThePointer(el, px, py);
+    };
+    const onScrollAll = () => { onScroll(); if (px >= 0) faceThePointer(el, px, py); };
+    el.addEventListener('pointermove', onPointer, { passive: true });
+    el.addEventListener('scroll', onScrollAll, { passive: true });
     addEventListener('resize', onScroll);
-    return () => { el.removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
+    return () => {
+      el.removeEventListener('pointermove', onPointer);
+      el.removeEventListener('scroll', onScrollAll);
+      removeEventListener('resize', onScroll);
+    };
   }, [view]);
 
   // End of the log: scrolling (or dragging) on past the bottom fills the meter, then the map takes over.
@@ -136,9 +182,9 @@ export function MissionLog() {
   return (
     <div className="log" ref={box} inert={view !== 'log'} aria-hidden={view !== 'log'}>
       <div className="log-veil" aria-hidden="true" />
-      <button type="button" className="log-skip rise" style={introDelay(5)} onClick={enterMap}>Skip to the star map <span aria-hidden="true">↘</span></button>
+      <button type="button" className="log-skip rise" style={introDelay(5)} onClick={enterMap}>Skip to the map <span aria-hidden="true">↘</span></button>
 
-      <nav className="log-rail rise" style={introDelay(5)} aria-label="Mission log">
+      <nav className="log-rail rise" style={introDelay(5)} aria-label="Projects">
         <span className="fill" />
         {RAIL.map(([id, no, label]) => (
           <a key={id} href={`#${id}`} className={active === id ? 'on' : undefined} onClick={e => { e.preventDefault(); go(id); }}>
@@ -149,15 +195,14 @@ export function MissionLog() {
 
       <section className="log-intro" id="log-intro" data-focus="intro">
         <div className="intro-in">
-          <p className="eyebrow rise" style={introDelay(0)}>Cosmic Syntax · Mission log</p>
+          <p className="eyebrow rise" style={introDelay(0)}>Portfolio</p>
           <h1 className="rise" style={introDelay(1)}>Junsang Yoon,<br /><em>solo app developer.</em></h1>
           <p className="lede rise" style={introDelay(2)}>I take products from idea to store launch on my own: design, app, backend, payments and the launch itself.</p>
           <dl className="facts rise" style={introDelay(3)}>
             {LOG_FACTS.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}
           </dl>
           <p className="begin rise" style={introDelay(4)}>
-            <button type="button" onClick={() => go(`log-${MISSIONS[0].id}`)}>Begin the log <i aria-hidden="true">↓</i></button>
-            Scroll to fly from star to star.
+            <button type="button" onClick={() => go(`log-${MISSIONS[0].id}`)}>See projects <i aria-hidden="true">↓</i></button>
           </p>
         </div>
       </section>
@@ -170,7 +215,7 @@ export function MissionLog() {
 
       <section id="log-rest" className="c" data-focus="rest">
         <div className="rest chart">
-          <p className="eyebrow">Mission {String(MISSIONS.length + 1).padStart(2, '0')} · The rest of the map</p>
+          <p className="eyebrow">More projects</p>
           <h2>Smaller tools, work in progress, experiments</h2>
           <p>Everything else I've started since March 2026. Each one is a star on the map.</p>
           <div className="grid">
@@ -195,14 +240,14 @@ export function MissionLog() {
       </section>
 
       <section id="log-end" className="log-end" data-focus="map">
-        <p className="eyebrow">End of log</p>
-        <h2>That's the log. <em>Now the whole sky.</em></h2>
-        <p>Every project and track is a star on the map behind this page. Keep scrolling to step into it.</p>
+        <p className="eyebrow">All projects</p>
+        <h2>Everything, <em>on one map.</em></h2>
+        <p>Every project and track is a star on the map behind this page.</p>
         <div className="pull" style={{ '--pull': `${Math.round(pull * 100)}%` } as React.CSSProperties}>
-          <span>{pull > 0 ? 'Stepping into the map…' : 'Keep scrolling'}</span>
+          <span>{pull > 0 ? 'Opening the map…' : 'Keep scrolling'}</span>
           <span className="meter"><i /></span>
         </div>
-        <button type="button" className="enter" onClick={enterMap}>Open the star map <span aria-hidden="true">→</span></button>
+        <button type="button" className="enter" onClick={enterMap}>Open the map <span aria-hidden="true">→</span></button>
         <p className="log-foot">© 2026 Cosmic Syntax by Junsang Yoon</p>
       </section>
     </div>

@@ -40,7 +40,7 @@ export function Tray({ root }: { root: HTMLElement }) {
         </svg>
       </button>
       <Ambience />
-      <button type="button" className="tray-log" onClick={() => actions.setView('log')}><span aria-hidden="true">↑</span> Mission log</button>
+      <button type="button" className="tray-log" onClick={() => actions.setView('log')}><span aria-hidden="true">↑</span> Featured projects</button>
     </div>
   );
 }

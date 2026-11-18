@@ -22,7 +22,7 @@ function respond(raw: string): ReactNode[] | 'clear' {
   switch (head.toLowerCase()) {
     case 'help':
       return [
-        <><K>ls [field]</K>open a constellation: mobile, desktop, web, lab, music</>,
+        <><K>ls [field]</K>open a category: mobile, desktop, web, lab, music</>,
         <><K>open [name]</K>show a project</>,
         <><K>home</K>back to the full map</>,
         <><K>whoami</K>about me</>,

@@ -43,7 +43,7 @@ function Constellation({ k }: { k: CatKey }) {
   const info = CONSTELLATIONS[k];
   return (
     <div className="dt-view">
-      <p className="d-kicker">Constellation<span className="no">{COUNT[k]} {CATS[k].unit}</span></p>
+      <p className="d-kicker">Category<span className="no">{COUNT[k]} {CATS[k].unit}</span></p>
       <h3 className="d-name">{CATS[k].label}</h3>
       <p className="d-one">{info.line}</p>
       {info.about.map(t => <p className="dt-p" key={t}>{t}</p>)}

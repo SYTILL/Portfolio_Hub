@@ -55,8 +55,8 @@ export function CaseFile() {
     <div className="case-scrim" onClick={e => { if (e.target === e.currentTarget) actions.closeCase(); }}>
       <article className="case" ref={panel} role="dialog" aria-modal="true" aria-labelledby="case-title">
         <header className="case-head">
-          <p className="case-kicker">Case file · {CATNO[p.id]}</p>
-          <button type="button" className="case-x" ref={closeBtn} onClick={() => actions.closeCase()} aria-label="Close case file">✕</button>
+          <p className="case-kicker">Case study · {CATNO[p.id]}</p>
+          <button type="button" className="case-x" ref={closeBtn} onClick={() => actions.closeCase()} aria-label="Close case study">✕</button>
         </header>
         <div className="case-body">
           <div className="case-title">

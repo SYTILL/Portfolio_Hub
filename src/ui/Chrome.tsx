@@ -30,7 +30,7 @@ export function Hint() {
     <p className="hint">
       <span><i style={{ background: GOLD }} />Shipped</span>
       <span><i style={{ background: BLUE }} />In progress · Lab</span>
-      <span>Click a constellation name to see its stars · Right-click to go back · Drag to rotate · Ctrl + scroll to zoom</span>
+      <span>Click a category name to see its projects · Right-click to go back · Drag to rotate · Ctrl + scroll to zoom</span>
     </p>
   );
 }

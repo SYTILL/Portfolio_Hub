@@ -23,7 +23,7 @@ export function logPose(focus: string, cardRight: boolean, narrow: boolean, t: n
   if (BYID[focus]) {
     const a = ((hash(focus) % 100) / 100) * 1.6 - 0.8;
     off.set(Math.sin(a) * 26, 5, Math.cos(a) * 26);
-    frame(POS[focus], 8);
+    frame(POS[focus], narrow ? 8 : 5.7); // on wide screens the star lands behind the screenshots
   } else if (isCat(focus)) {
     off.set(18, 10, 40);
     frame(new THREE.Vector3(...CENTERS[focus]), 12);

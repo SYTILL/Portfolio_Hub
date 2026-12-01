@@ -199,7 +199,7 @@ export function CameraRig({ mapEl, focusEl }: { mapEl: HTMLElement; focusEl: HTM
         logPose(place.b.dataset.focus ?? 'intro', place.b.classList.contains('r'), narrow, t, log.b, log.bl, shift);
         log.a.lerp(log.b, place.k); log.al.lerp(log.bl, place.k);
         // A light follow on top of the scroll position, so wheel steps glide instead of jumping.
-        const f = RM ? 1 : 1 - Math.pow(0.002, realDt);
+        const f = RM ? 1 : 1 - Math.pow(0.00002, realDt); // quick enough that the map keeps pace with the scroll
         log.pos.lerp(log.a, f); log.look.lerp(log.al, f);
         off.x = off.y = 0;
         if (cam.view?.enabled) cam.clearViewOffset();

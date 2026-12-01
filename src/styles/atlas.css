@@ -275,3 +275,13 @@ html[data-theme="light"] .cam-hud{display:block;position:absolute;left:8px;top:4
 .cam-hud b{font-weight:500;color:var(--sub);letter-spacing:.06em}
 .colophon{margin:0;font-size:12px;letter-spacing:.04em;color:var(--muted);text-align:center;opacity:.8}
 @media (max-width:760px){.colophon{order:1;padding:4px 0 16px}}
+
+/* loading screen: the site's name and a thin gold line that fills as the project media downloads */
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;background:#04070f;color:#f1ead9;font-family:"EB Garamond",Georgia,serif;transition:opacity .5s ease}
+.loader.out{opacity:0}
+.loader .ld-name{margin:0;font-size:14px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#d8bd7e}
+.loader .ld-by{margin:-12px 0 0;font-size:13px;letter-spacing:.06em;color:#9c937b}
+.loader .ld-bar{width:min(260px,60vw);height:1px;background:rgba(216,189,126,.2);overflow:hidden}
+.loader .ld-bar i{display:block;height:100%;background:#d8bd7e;transform-origin:left;transition:transform .2s linear}
+.loader .ld-pct{margin:0;font-size:13px;letter-spacing:.08em;color:#9c937b;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.loader,.loader .ld-bar i{transition:none}}

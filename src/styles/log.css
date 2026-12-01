@@ -20,8 +20,8 @@
 .log .chart{position:relative;background:linear-gradient(rgba(216,189,126,var(--grid-a,.06)) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(216,189,126,var(--grid-a,.06)) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(180deg,rgba(20,32,58,.86),rgba(13,21,40,.86));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:var(--p-border);box-shadow:0 0 0 4px rgba(15,24,44,.85),0 0 0 5px rgba(216,189,126,.2),0 30px 80px -30px #000}
 
 /* fixed chrome: skip (top right) and the progress rail (left) */
-.log-skip{position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:inline-flex;align-items:center;gap:8px;padding:7px 12px;font:inherit;font-size:14.5px;letter-spacing:.06em;color:var(--gold);background:rgba(13,21,40,.82);border:1px solid var(--line);box-shadow:0 0 0 3px rgba(4,7,15,.7);cursor:pointer}
-.log-skip:hover{color:var(--gold-hi);border-color:var(--gold)}
+.log-skip{position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:inline-flex;align-items:center;gap:8px;padding:7px 12px;font:inherit;font-size:14.5px;line-height:1;letter-spacing:.06em;color:var(--gold);background:linear-gradient(rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,rgba(13,21,40,.4);border:1px solid var(--line);cursor:pointer}
+.log-skip:hover{color:var(--gold-hi);border-color:var(--gold);background-color:rgba(13,21,40,.6)}
 .log-rail{position:fixed;z-index:3;left:max(22px,env(safe-area-inset-left,0px));top:50%;translate:0 -50%;display:grid;gap:18px;padding-left:16px}
 .log-rail::before{content:"";position:absolute;left:3px;top:6px;bottom:6px;width:1px;background:var(--line-soft)}
 .log-rail .fill{position:absolute;left:3px;top:6px;width:1px;height:var(--p,0%);max-height:calc(100% - 12px);background:var(--gold);box-shadow:0 0 6px var(--gold);transition:height .4s ease}
@@ -39,19 +39,20 @@
 .log section.c{justify-content:center}
 
 /* intro: text left, the whole map turning on the right */
-.log .intro-in{max-width:620px}
+.log .intro-in{max-width:min(900px,100%)}
 .log .eyebrow{margin:0;font-size:14px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 8px #000}
-.log-intro h1{margin:18px 0 0;font-weight:400;font-size:clamp(50px,7.6vw,100px);line-height:.95;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 0 24px #000}
-.log-intro h1 em{color:var(--gold-hi)}
+.log-intro h1{margin:18px 0 0;font-weight:400;font-size:clamp(36px,6.2vw,92px);line-height:.95;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 0 24px #000}
+.log-intro h1 em{color:var(--gold-hi);white-space:nowrap}
 .log .lede{margin:22px 0 0;max-width:30em;font-size:clamp(19px,2.1vw,23px);line-height:1.45;color:var(--sub);text-wrap:balance;text-shadow:0 0 12px #000}
 .log .facts{margin:40px 0 0;display:flex;flex-wrap:wrap;gap:12px 40px}
 .log .facts div{display:grid;gap:2px}
 .log .facts dd{margin:0;font-size:40px;line-height:1;color:var(--gold);font-variant-numeric:lining-nums tabular-nums;text-shadow:0 0 12px #000}
 .log .facts dt{font-size:14.5px;color:var(--muted)}
 .log .begin{margin:44px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;font-size:15px;color:var(--muted)}
-.log .begin button{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--gold);color:var(--gold-hi);font:inherit;letter-spacing:.06em;background:rgba(13,21,40,.7);cursor:pointer}
-.log .begin button:hover{background:rgba(216,189,126,.16)}
-.log .begin i{font-style:normal;animation:log-nudge 2.2s ease-in-out infinite}
+.log .begin button{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--gold);color:var(--gold-hi);font:inherit;line-height:1;letter-spacing:.06em;background:linear-gradient(rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,rgba(13,21,40,.4);cursor:pointer}
+.log .begin button:hover{background-color:rgba(216,189,126,.14)}
+.log .begin .arw{animation:log-nudge 2.2s ease-in-out infinite}
+.log .arw{flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @keyframes log-nudge{50%{translate:0 4px}}
 .log .rise{animation:log-rise calc(.8s / var(--spd,1)) cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes log-rise{from{opacity:0;translate:0 16px;filter:blur(6px)}}
@@ -78,10 +79,20 @@
 .log .shots.phone img{border-radius:14px;padding:4px}
 .log .shots.wide img{height:auto;width:100%}
 .log .stack{display:flex;flex-wrap:wrap;gap:6px}
+.log .stack-rows{display:grid;gap:6px}
 .log .stack span{font-size:14px;color:var(--sub);border:1px solid var(--line-soft);background:rgba(13,21,40,.6);padding:3px 9px}
 .log .links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:16px}
-.log .links .cta{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--gold);color:var(--gold-hi);font:inherit;font-size:16px;text-decoration:none;letter-spacing:.04em;background:rgba(216,189,126,.08);cursor:pointer}
-.log .links .cta:hover{background:rgba(216,189,126,.16)}
+/* the primary action matches See projects: gold outline on a see-through dark fill, with a drawn arrow */
+.log .links .cta{display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border:1px solid var(--gold);color:var(--gold-hi);font:inherit;font-size:16px;line-height:1;text-decoration:none;letter-spacing:.04em;background:linear-gradient(rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,rgba(13,21,40,.4);cursor:pointer}
+.log .links .cta:hover{background-color:rgba(216,189,126,.14)}
+.log .links a:not(.cta){display:inline-flex;align-items:center;gap:6px}
+.log .links .arw{width:13px;height:13px}
+.log .links.more{opacity:0;translate:0 8px;transition:opacity calc(.5s / var(--spd,1)) ease,translate calc(.5s / var(--spd,1)) ease}
+.log .links.more.on{opacity:1;translate:0 0;transition:opacity 1s ease 1s,translate 1s cubic-bezier(.2,.8,.2,1) 1s}
+/* a gentle nudge on the "How I built it" arrow invites the click; on hover it steps further and holds */
+.log .links .cta .arw{animation:log-nudge-x 2.2s ease-in-out infinite;transition:translate .25s ease}
+.log .links .cta:hover .arw{animation:none;translate:4px 0}
+@keyframes log-nudge-x{50%{translate:4px 0}}
 .log .tracks{list-style:none;margin:0;padding:0;display:grid}
 .log .tracks li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 12px;padding:7px 2px;border-bottom:1px solid var(--line-soft)}
 .log .tracks li:first-child{border-top:1px solid var(--line-soft)}
@@ -100,6 +111,8 @@
 .log .mini p{margin:0;font-size:15px;color:var(--sub);line-height:1.45}
 .log .mini .st{font-size:14px;font-style:italic;color:var(--blue)}
 .log .mini .st.live{color:var(--gold)}
+.log .mini .stack{margin-top:6px;gap:4px}
+.log .mini .stack span{font-size:12.5px;padding:1px 7px}
 
 /* end of log: the camera has pulled back to the whole map */
 .log section.log-end{flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100vh;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
@@ -107,6 +120,7 @@
 .log-end h2{margin:0;font-weight:400;font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance;text-shadow:0 0 24px #000}
 .log-end h2 em{color:var(--gold-hi)}
 .log-end > p:not(.log-foot){margin:16px 0 0;max-width:32em;color:var(--sub);font-size:18px;text-shadow:0 0 12px #000}
+.log .links.contact{margin-top:28px;justify-content:center;gap:12px 24px;font-size:17px}
 .log .pull{margin-top:26px;display:grid;gap:10px;justify-items:center;font-size:15px;color:var(--sub)}
 .log .meter{width:min(320px,70vw);height:2px;background:var(--line-soft);position:relative}
 .log .meter i{position:absolute;inset:0 auto 0 0;width:var(--pull,0%);background:var(--gold);box-shadow:0 0 8px var(--gold)}
@@ -140,7 +154,7 @@
   .log .facts dd{font-size:34px}
   .log-skip{font-size:13.5px;padding:6px 10px}
 }
-@media (prefers-reduced-motion:reduce){.log .rise,.log .begin i{animation:none}.log,.cs .cs-ui,.log-rail .fill{transition:none}}
+@media (prefers-reduced-motion:reduce){.log .links.more{translate:none;transition-duration:0s}.log .rise,.log .begin .arw,.log .links .cta .arw{animation:none}.log,.cs .cs-ui,.log-rail .fill{transition:none}}
 /* in the log the map is scenery: no constellation or star names behind the cards */
 .cs.is-log .lbl-layer{opacity:0}
 .lbl-layer{transition:opacity calc(.5s / var(--spd,1)) ease}
@@ -149,7 +163,7 @@
 .log .proj{width:100%;display:grid;gap:28px 56px;align-items:center}
 .log .p-text{display:grid;gap:14px;justify-items:start;max-width:540px;min-width:0}
 .log .p-text h2{margin:-4px 0 0;font-weight:400;font-size:clamp(48px,5.6vw,80px);line-height:.95;letter-spacing:-.01em;text-shadow:0 0 24px #000}
-.log .p-text .lede{margin:0;font-size:clamp(18px,1.7vw,21px)}
+.log .p-text .lede{margin:0;font-size:clamp(18px,1.7vw,21px);white-space:pre-line}
 .log .p-text .eyebrow{letter-spacing:.2em}
 .log .p-text .status{font-style:normal;text-shadow:0 0 8px #000}
 .log .p-text .status::before{box-shadow:none}
@@ -161,32 +175,53 @@
 .log .p-text .hook b{font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--gold)}
 .log .p-text .stack span{background:rgba(4,7,15,.55)}
 .log .p-text .links{margin-top:8px}
-.log .p-text .links .cta{padding:10px 16px;background:rgba(13,21,40,.7)}
 .log .p-text .tracks{width:min(440px,100%)}
 
-/* the viewfinder: corner marks, a horizon line, phones standing on it */
-.log .vf{perspective:1200px;position:relative;display:block;width:100%;height:clamp(300px,52vh,460px);padding:0;border:0;background:none;font:inherit;cursor:pointer}
-div.vf{cursor:default}
+/* the viewfinder: corner marks, a horizon line, and a ring carousel of screenshots standing on it.
+   The frame is a size container, so the front screen is sized from whichever of its width or height is tighter. */
+.log .vf{container-type:size;perspective:1400px;position:relative;width:100%;max-width:1000px;justify-self:center;height:clamp(320px,66vh,700px)}
 .log .vf::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.75;
   background:linear-gradient(var(--gold),var(--gold)) 0 0/18px 1px,linear-gradient(var(--gold),var(--gold)) 0 0/1px 18px,
   linear-gradient(var(--gold),var(--gold)) 100% 0/18px 1px,linear-gradient(var(--gold),var(--gold)) 100% 0/1px 18px,
   linear-gradient(var(--gold),var(--gold)) 0 100%/18px 1px,linear-gradient(var(--gold),var(--gold)) 0 100%/1px 18px,
   linear-gradient(var(--gold),var(--gold)) 100% 100%/18px 1px,linear-gradient(var(--gold),var(--gold)) 100% 100%/1px 18px;background-repeat:no-repeat}
-.log .vf::after{content:"";position:absolute;left:6%;right:6%;bottom:19%;height:1px;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
-.log .vf img{position:absolute;bottom:19%;left:50%;display:block;width:auto;border-radius:clamp(14px,1.6vw,22px);border:4px solid #0b0f1a;
-  transform:rotateY(calc(var(--tx,0) * 32deg)) rotateX(calc(var(--ty,0) * -22deg));transform-origin:50% 50%;
-  box-shadow:calc(var(--tx,0) * -26px) 26px 30px -18px rgba(0,0,0,.95),0 2px 6px rgba(0,0,0,.6);
-  transition:translate calc(.35s / var(--spd,1)) cubic-bezier(.2,.8,.2,1),transform calc(.35s / var(--spd,1)) cubic-bezier(.2,.8,.2,1),box-shadow calc(.35s / var(--spd,1)) cubic-bezier(.2,.8,.2,1)}
-/* three screens of one size, evenly spaced, in order from left to right */
-.log .vf.phone img,.log .vf.poster img{height:62%}
-.log .vf.phone .i1,.log .vf.poster .i1{translate:-162% 0}
-.log .vf.phone .i2,.log .vf.poster .i2{translate:-50% 0}
-.log .vf.phone .i3,.log .vf.poster .i3{translate:62% 0}
-.log button.vf:hover .i1{translate:-162% -6px}
-.log button.vf:hover .i2{translate:-50% -6px}
-.log button.vf:hover .i3{translate:62% -6px}
-.log .vf.wide img{width:74%;height:auto;border-radius:8px;border-width:1px;border-color:rgba(255,255,255,.14);translate:-50% 0}
-@media (prefers-reduced-motion:reduce){.log .vf img{transition:none}}
+.log .vf .slide{--ease:cubic-bezier(.2,.8,.2,1);position:absolute;left:50%;top:50%;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 50%;transform-style:preserve-3d;
+  transition:translate calc(.7s / var(--spd,1)) var(--ease),scale calc(.7s / var(--spd,1)) var(--ease),rotate calc(.7s / var(--spd,1)) var(--ease),opacity calc(.7s / var(--spd,1)) var(--ease)}
+/* the phone: the screenshot on top, a stack of plates behind it for the body; the whole thing leans toward the pointer */
+.log .vf .ph{--r:clamp(14px,1.6vw,22px);position:absolute;inset:0;display:block;transform-style:preserve-3d;
+  transform:rotateY(calc(var(--tx,0) * 32deg)) rotateX(calc(var(--ty,0) * -22deg));
+  transition:transform calc(.35s / var(--spd,1)) cubic-bezier(.2,.8,.2,1),scale calc(.35s / var(--spd,1)) cubic-bezier(.2,.8,.2,1)}
+/* the front screen grows a little under the same condition as the lean: a mouse inside the frame (set by faceThePointer) */
+.log .vf[data-near] .slide[data-o="0"] .ph{scale:1.1}
+.log .vf .ph :is(img,video){position:absolute;inset:0;display:block;height:100%;width:100%;object-fit:cover;border-radius:var(--r);border:4px solid #0b0f1a;transform:translateZ(1px)}
+.log .vf .ph i{position:absolute;inset:0;border-radius:var(--r);transform:translateZ(calc(var(--k) * -1px));
+  background:hsl(222 14% calc(30% - var(--k) * 1.8%));box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+/* the floor shadow hangs off the backmost plate and slides opposite the lean */
+.log .vf .ph i:last-child{box-shadow:calc(var(--tx,0) * -26px) 26px 30px -18px rgba(0,0,0,.95),0 2px 6px rgba(0,0,0,.6)}
+/* front screen: as tall as 74% of the frame, but never wider than 36% of it (phones) */
+.log .vf.phone .slide,.log .vf.poster .slide{height:min(76cqh,78cqw);aspect-ratio:540/1170}
+.log .vf.wide .slide{width:min(66cqw,calc(66cqh * var(--ar,1.6)));aspect-ratio:var(--ar,1.6)}
+.log .vf.wide .ph{--r:8px}
+.log .vf.wide .ph :is(img,video){border-width:1px;border-color:rgba(255,255,255,.14)}
+/* positions on the ring: front, one step to each side, and hidden behind */
+.log .vf .slide[data-o="0"]{z-index:3;translate:-50% -50%;opacity:1}
+.log .vf .slide[data-o="1"]{z-index:2;translate:12% -50%;scale:.78;rotate:y -32deg;opacity:.38}
+.log .vf .slide[data-o="-1"]{z-index:2;translate:-112% -50%;scale:.78;rotate:y 32deg;opacity:.38}
+.log .vf .slide[data-o="2"]{z-index:1;translate:40% -50%;scale:.6;rotate:y -50deg;opacity:0;pointer-events:none}
+.log .vf .slide[data-o="-2"]{z-index:1;translate:-140% -50%;scale:.6;rotate:y 50deg;opacity:0;pointer-events:none}
+/* anything further round the ring waits hidden behind the front */
+.log .vf .slide[data-o="3"],.log .vf .slide[data-o="-3"]{z-index:0;translate:-50% -50%;scale:.5;opacity:0;pointer-events:none}
+/* off-ring slides are skipped entirely once their fade-out has finished, so the browser has nothing to composite for them */
+.log .vf .slide:is([data-o="2"],[data-o="-2"],[data-o="3"],[data-o="-3"]){visibility:hidden;transition-property:translate,scale,rotate,opacity,visibility;transition-delay:0s,0s,0s,0s,calc(.7s / var(--spd,1))}
+/* a carousel two or more projects away is not drawn at all (its frame keeps its size) */
+.log .vf.asleep .slide{display:none}
+.log .vf.wide .slide[data-o="1"]{translate:-22% -50%}
+.log .vf.wide .slide[data-o="-1"]{translate:-78% -50%}
+.log .vf .slide[data-o="1"]:hover,.log .vf .slide[data-o="-1"]:hover{opacity:.7}
+.log .vf-cap{position:absolute;left:16px;bottom:12px;z-index:4;font-size:13px;color:var(--sub);pointer-events:none}
+.log .vf-count{position:absolute;right:16px;bottom:12px;z-index:4;font-size:13px;letter-spacing:.08em;color:var(--muted);font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
+.log .vf .slide:not([data-o="0"]) .ph{transform:none}
+@media (prefers-reduced-motion:reduce){.log .vf .slide,.log .vf .ph{transition:none}}
 
 @media (min-width:1100px){
   .log .proj{grid-template-columns:minmax(0,1fr) minmax(400px,540px)}
@@ -201,6 +236,67 @@ div.vf{cursor:default}
   .log-veil{background:linear-gradient(90deg,rgba(4,7,15,.72),rgba(4,7,15,0) 42%,rgba(4,7,15,0) 58%,rgba(4,7,15,.72))}
 }
 @media (max-width:1099px){
-  .log .vf{height:clamp(240px,40vh,340px)}
+  .log .vf{height:clamp(260px,44vh,380px)}
   .log .p-text{max-width:620px}
 }
+
+/* growth: a figure like the others, with a small trend line to the right of its number */
+/* the number column is sized for the widest total ("0,000"), so hovering never moves the line */
+.log .facts .growth{display:grid;grid-template-columns:auto auto;column-gap:14px;align-items:end}
+.log .facts .growth dd{white-space:nowrap;min-width:5ch}
+.log .facts .growth .g-dates{grid-column:2;grid-row:3;display:flex;justify-content:space-between}
+/* small notes under a figure: the as-of date and the chart's dates share one size and one line */
+.log .facts :is(.f-note,.g-dates){margin-top:6px;font-size:12.5px;line-height:1;color:var(--muted);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.log .facts .growth svg{grid-column:2;grid-row:2}
+.log .facts .growth dd{grid-column:1;grid-row:2}
+.log .facts .growth dt{grid-column:1 / -1}
+.log .facts .growth svg{display:block;width:120px;height:34px;overflow:visible;cursor:crosshair}
+.log .growth .g-line{fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+.log .growth.on .g-line{stroke-dashoffset:0}
+.log .growth .g-area{fill:rgba(216,189,126,.08);opacity:0;transition:opacity 1s ease .8s}
+.log .growth.on .g-area{opacity:1}
+.log .growth .g-dot{fill:var(--gold-hi);opacity:0;transition:opacity .4s ease 1.5s}
+.log .growth.on .g-dot{opacity:1}
+@media (prefers-reduced-motion:reduce){.log .growth .g-line,.log .growth .g-area,.log .growth .g-dot{transition:none}}
+
+/* clicking a screenshot opens it large over everything (rendered into the .cs root, above the log) */
+.lightbox.vf-zoom{z-index:60;padding:48px;background:rgba(4,7,15,.38);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+/* a fixed frame, as wide as the widest shot in the set (--zar), with each shot centred inside it */
+.lightbox.vf-zoom .zm{position:relative;cursor:default;display:grid;place-items:center;width:min(calc(100vw - 220px),1280px,calc(78vh * var(--zar,1.6)));height:min(78vh,calc(min(calc(100vw - 220px),1280px) / var(--zar,1.6)))}
+.lightbox.vf-zoom .zshot{position:relative;display:block;max-width:100%;max-height:100%}
+.lightbox.vf-zoom .zm :is(img,video){display:block;width:auto;height:auto;max-width:min(calc(100vw - 220px),1280px,100%);max-height:min(78vh,calc(min(calc(100vw - 220px),1280px) / var(--zar,1.6)));object-fit:contain;border-radius:14px;border:4px solid #0b0f1a;box-shadow:0 0 0 1px rgba(216,189,126,.16),0 30px 80px -20px #000}
+
+/* near-square or tall windows (a monitor split in half, a portrait screen): screenshots on top at full width, text below */
+/* (zooming out with Ctrl - widens the page in CSS pixels, so past 1440px the side-by-side layout returns even in a tall window) */
+@media (min-width:1100px) and (max-width:1439px) and (max-aspect-ratio:4/3){
+  .log .proj,.log section:not(.r) .proj{grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:20px}
+  /* "section" raises these above the side-by-side rules (.log section.r .vf etc.), which would otherwise squeeze the frame to nothing */
+  .log section .proj > .vf{grid-column:1;grid-row:1;height:min(52vh,60vw);max-width:none}
+  .log section .proj > .p-text{grid-column:1;grid-row:2;justify-self:start;max-width:720px}
+}
+
+/* enlarged view: arrows at either side, a count, and a play bar over the bottom of videos */
+.vf-zoom .zrow{display:flex;align-items:center;gap:20px;max-width:100%}
+.vf-zoom .zn{flex:none;display:grid;place-items:center;width:44px;height:64px;padding:0;border:0;background:none;color:var(--gold);cursor:pointer;filter:drop-shadow(0 0 6px rgba(4,7,15,.9));transition:color .2s ease,translate .2s ease}
+.vf-zoom .zn:hover{color:var(--gold-hi)}
+.vf-zoom .zn.prev:hover{translate:-3px 0}
+.vf-zoom .zn.next:hover{translate:3px 0}
+.vf-zoom .zn svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vf-zoom .zc{position:absolute;bottom:18px;left:50%;translate:-50% 0;display:flex;gap:14px;align-items:baseline;font-size:13px;letter-spacing:.08em;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vf-zoom .zc b{font-weight:400;letter-spacing:0;color:var(--ink)}
+.vf-zoom .zb{position:absolute;left:4px;right:4px;bottom:4px;display:flex;align-items:center;gap:12px;padding:22px 14px 10px;border-radius:0 0 10px 10px;
+  background:linear-gradient(transparent,rgba(4,7,15,.9))}
+.vf-zoom .zb button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.vf-zoom .zb button svg{fill:currentColor}
+.vf-zoom .zb-track{position:relative;flex:1;height:16px;cursor:pointer;touch-action:none}
+.vf-zoom .zb-track::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:rgba(239,230,210,.28)}
+.vf-zoom .zb-track i{position:absolute;left:0;top:6px;height:4px;border-radius:2px;background:var(--gold)}
+.vf-zoom .zb-track b{position:absolute;top:8px;width:12px;height:12px;border-radius:50%;translate:-50% -50%;background:var(--gold-hi);box-shadow:0 0 0 3px rgba(4,7,15,.6)}
+.vf-zoom .zb-track:hover b{scale:1.25}
+.vf-zoom .zb-time{font-size:12.5px;color:var(--sub);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+
+/* a few short lines under the description, for a project that one sentence can't cover */
+.log .p-text .pts{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:520px}
+.log .p-text .pts li{position:relative;padding-left:18px;font-size:16px;line-height:1.45;color:var(--sub);text-shadow:0 0 10px #000}
+.log .p-text .pts b{font-weight:500;color:var(--ink)}
+.log .p-text .pts li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}

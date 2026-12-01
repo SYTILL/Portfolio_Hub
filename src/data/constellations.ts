@@ -10,8 +10,8 @@ export const CONSTELLATIONS: Record<CatKey, ConstellationInfo> = {
   mobile: {
     line: 'iOS and Android apps, from first prototype to the stores.',
     about: [
-      'Apps I design, build and ship on my own with Expo and React Native, backed by Supabase where they need a server.',
-      'Beonyeok is live on the App Store and Google Play, and Bad Morning on Google Play. Wichu and CubeBlindfolded are in progress; the rest are prototypes I learned from.',
+      'Apps I design, build, and ship on my own with Expo and React Native, backed by Supabase where they need a server.',
+      'Beonyeok is live on the App Store and Google Play; Bad Morning is launching soon. Wichu and CubeBlindfolded are in progress; the rest are prototypes I learned from.',
     ],
   },
   desktop: {
@@ -22,9 +22,9 @@ export const CONSTELLATIONS: Record<CatKey, ConstellationInfo> = {
     ],
   },
   web: {
-    line: 'Sites, dashboards and interactive lessons.',
+    line: 'Sites, dashboards, and interactive lessons.',
     about: [
-      'bangusukdev.com is the home for all my apps: landing pages, store policy pages, payments and analytics, from one Next.js codebase.',
+      'bangusukdev.com is the home for all my apps: landing pages, store policy pages, and analytics, from one Next.js codebase.',
       'Alongside it are web prototypes, from a YouTube trends treemap to interactive music theory lessons, and Cosmic Syntax, my first portfolio, whose name this map still carries.',
     ],
   },

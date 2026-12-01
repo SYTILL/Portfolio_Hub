@@ -1,4 +1,4 @@
-import { CATNO, CATS, CAT_KEYS, PROJECTS, TAG, newest } from '../../data/projects';
+import { CATS, CAT_KEYS, PROJECTS, TAG, newest } from '../../data/projects';
 import { actions, useAppState } from '../../state';
 
 const GROUPS = CAT_KEYS.map(k => ({ k, list: PROJECTS.filter(p => p.cat === k).sort(newest) }));
@@ -31,7 +31,6 @@ export function Projects() {
                 onFocus={() => actions.hover(p.id)}
                 onBlur={() => actions.hover(null)}
               >
-                <span className="no">{CATNO[p.id]}</span>
                 <span className="n">{p.name}</span>
                 <span className={`tag${p.status === 'live' ? ' live' : ''}`}>{p.track ? p.track.genre : TAG[p.status]}</span>
               </button>

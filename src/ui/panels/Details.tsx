@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { CONSTELLATIONS, MAP_INTRO } from '../../data/constellations';
-import { BYID, CATNO, CATS, CAT_KEYS, PROJECTS, ym, type CatKey, type Project } from '../../data/projects';
+import { BYID, CATS, CAT_KEYS, PROJECTS, ym, type CatKey, type Project } from '../../data/projects';
 import { ARTIST } from '../../data/tracks';
 import { duckAmbience } from '../../lib/ambience';
 import { embedUrl, loadWidgetApi } from '../../lib/soundcloud';
@@ -76,7 +76,7 @@ function Star({ p }: { p: Project }) {
       <button type="button" className="d-back" onClick={() => actions.back()}>
         <span aria-hidden="true">‹</span> {CATS[p.cat].label}
       </button>
-      <p className="d-kicker">{CATS[p.cat].label} · {ym(p.start)}<span className="no">{CATNO[p.id]}</span></p>
+      <p className="d-kicker">{CATS[p.cat].label} · {ym(p.start)}</p>
       <h3 className="d-name">{p.name}</h3>
       <p className="d-one">{p.track ? <>{p.one} · as <a href={ARTIST.url} target="_blank" rel="noopener">{ARTIST.name}</a></> : p.one}</p>
       {p.track && <TrackPlayer url={p.track.url} name={p.name} />}

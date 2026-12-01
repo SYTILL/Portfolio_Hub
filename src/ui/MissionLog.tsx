@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { MS, T } from '../config';
+import { MAP_ENABLED, MS, T } from '../config';
+import { PROFILE } from '../data/profile';
 import { CASES } from '../data/cases';
-import { LOG_FACTS, MISSIONS, REST_IDS, REST_MORE, TRACK_BY_ID, type Mission } from '../data/missions';
-import { BYID, CATNO, CATS, CAT_KEYS, type CatKey } from '../data/projects';
+import { MISSIONS, REST_IDS, REST_MORE, TRACK_BY_ID, type Mission } from '../data/missions';
+import { BYID, CATS, CAT_KEYS, type CatKey } from '../data/projects';
 import { logPlace, logSections } from '../lib/logScroll';
 import { REDUCED_MOTION as RM } from '../lib/storage';
 import { actions, useAppState } from '../state';
+import { Growth } from './Growth';
+import { ZoomView } from './ZoomView';
 import { enterMap } from './view';
 
 const shotUrl = (project: string, file: string) => `${import.meta.env.BASE_URL}shots/${project}/${file}`;
@@ -13,51 +16,137 @@ const altOf = (project: string, file: string) => CASES[project]?.shots.find(s =>
 const isCat = (f: string): f is CatKey => (CAT_KEYS as string[]).includes(f);
 
 /**
- * The screenshots with no box around them: four gold corner marks frame the spot like a viewfinder, and the phones stand on a
- * faint horizon line with their shadows on it. The project's star sits just behind them. Opens the case study.
- * With a mouse, each screen turns on its own to face the pointer (see faceThePointer) and its shadow slides the other way.
+ * The screenshots as a ring carousel inside a frame of four gold corner marks: one screen large at the front, its neighbours
+ * turned away and faded at the sides, the rest hidden behind. It turns by itself every 5.6 seconds, videos included (not while hovered), or
+ * by clicking a side screen; clicking the front screen shows it enlarged (Escape or a click closes it). Sizes come from the frame's own width
+ * and height (container units), so nothing overflows or floats in empty space. With a mouse inside the frame, the screens also
+ * lean toward the pointer (see faceThePointer), and the stacked plates behind each one show its thickness as it turns.
  */
-function Viewfinder({ m }: { m: Mission }) {
-  const s = m.shots!;
-  const props = { className: `vf ${s.kind}` };
-  const imgs = s.files.slice(0, 3).map((f, i) => (
-    <img key={f} className={`i${i + 1}`} src={shotUrl(s.project, f)} alt={altOf(s.project, f)} loading="lazy" decoding="async" />
-  ));
-  return m.caseId
-    ? <button type="button" {...props} onClick={() => actions.openCase(m.caseId!)} aria-label={`Open the ${m.title} case study`}>{imgs}</button>
-    : <div {...props}>{imgs}</div>;
+// The phone's body: dark plates stacked 1px apart behind each screenshot, so a tilted screen shows a rounded side edge.
+const EDGE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+const isVideo = (f: string) => f.endsWith('.mp4');
+// Wide shots keep their own shape: once a screenshot or clip knows its size, its slide takes that aspect ratio.
+const fitSlide = (el: HTMLImageElement | HTMLVideoElement, w: number, h: number) => {
+  if (w && h) el.closest<HTMLElement>('.slide')?.style.setProperty('--ar', (w / h).toFixed(4));
+};
+
+function Viewfinder({ m, on, near }: { m: Mission; on: boolean; near: boolean }) {
+  const s = m.shots!, n = s.files.length;
+  const [at, setAt] = useState(0);
+  const [held, setHeld] = useState(false);
+  const [zoom, setZoom] = useState<number | null>(null);
+  const vids = useRef<Record<number, HTMLVideoElement | null>>({});
+  // Every slide, screenshot or video, stays at the front for 5.6 s; a video plays from the start for that long.
+  // The ring only turns while this project is the one on screen, so a visitor always arrives at the first slide.
+  useEffect(() => {
+    if (RM || !on || held || zoom !== null || n < 2) return;
+    const id = window.setInterval(() => setAt(a => (a + 1) % n), 5600);
+    return () => clearInterval(id);
+  }, [on, held, zoom, n, at]);
+  // Leaving the project winds the ring back to the start for the next visit.
+  useEffect(() => {
+    if (!on) return;
+    return () => setAt(0);
+  }, [on]);
+  // Only the front video plays, and only while this project is on screen; the others rest on their first frame.
+  // Playback starts a moment after arrival, so decoding doesn't land on the same frames as the camera's flight.
+  useEffect(() => {
+    const play = window.setTimeout(() => {
+      const v = vids.current[at];
+      if (v && on && zoom === null && !RM) void v.play().catch(() => {});
+    }, on ? 400 : 0);
+    for (const [k, v] of Object.entries(vids.current)) {
+      if (!v || (+k === at && on && zoom === null)) continue;
+      v.pause();
+      if (+k !== at) v.currentTime = 0;
+    }
+    return () => clearTimeout(play);
+  }, [at, on, zoom]);
+  const go = (d: number) => setAt(a => (a + d + n) % n);
+  // offset from the front, wrapped so the ring has a left and a right side
+  const off = (i: number) => { let o = (i - at + n) % n; if (o > n / 2) o -= n; return o; };
+  const style = s.aspect ? ({ '--ar': s.aspect } as React.CSSProperties) : undefined;
+  return (
+    <div className={`vf ${s.kind}${near ? '' : ' asleep'}`} style={style} role="group" aria-label={`${m.title} screenshots`} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}>
+      {s.files.map((f, i) => {
+        const o = off(i);
+        return (
+          <button type="button" key={f} className="slide" data-o={Math.max(-3, Math.min(3, o))} tabIndex={o === 0 ? 0 : -1}
+            onClick={() => (o === 0 ? setZoom(i) : go(o))}
+            aria-label={o === 0 ? `Enlarge: ${altOf(s.project, f) || m.title}` : 'Show this screenshot'}>
+            <span className="ph">
+              {isVideo(f)
+                ? <video ref={el => { vids.current[i] = el; }} src={shotUrl(s.project, f)} poster={shotUrl(s.project, f.replace('.mp4', '.jpg'))}
+                    // every clip downloads during the intro, so nothing is fetched when a project arrives
+                    muted loop playsInline preload="none" aria-hidden="true"
+                    onLoadedMetadata={e => s.kind === 'wide' && fitSlide(e.currentTarget, e.currentTarget.videoWidth, e.currentTarget.videoHeight)} />
+                : <img src={shotUrl(s.project, f)} alt={altOf(s.project, f)} loading="lazy" decoding="async"
+                    onLoad={e => s.kind === 'wide' && fitSlide(e.currentTarget, e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)} />}
+              {/* the phone's body only on the front screen: the side ones never tilt, and every plate is a 3D layer to composite */}
+              {o === 0 && EDGE.map(k => <i key={k} style={{ '--k': k } as React.CSSProperties} aria-hidden="true" />)}
+            </span>
+          </button>
+        );
+      })}
+      {s.captions?.[at] && <span className="vf-cap">{s.captions[at]}</span>}
+      {n > 1 && <span className="vf-count" aria-live="polite">{at + 1} / {n}</span>}
+      {zoom !== null && (
+        <ZoomView files={s.files} index={zoom} title={m.title} isVideo={isVideo} captions={s.captions}
+          src={f => shotUrl(s.project, f)} alt={f => altOf(s.project, f)} onClose={() => setZoom(null)}
+          onNav={d => { const k = (zoom + d + n) % n; setZoom(k); setAt(k); }} />
+      )}
+    </div>
+  );
 }
 
 /** One project, laid out like the intro: text straight on the sky on one side, the screenshots on the other. */
-function Card({ m, no }: { m: Mission; no: number }) {
+function Card({ m, no, on, near }: { m: Mission; no: number; on: boolean; near: boolean }) {
   return (
     <article className="proj">
-      {m.shots && <Viewfinder m={m} />}
+      {m.shots && <Viewfinder m={m} on={on} near={near} />}
       <div className="p-text">
-        <p className="eyebrow">{String(no).padStart(2, '0')} · {m.meta.split(' · ').slice(1).join(' · ')}</p>
+        <p className="eyebrow">{String(no).padStart(2, '0')} · {m.meta}</p>
         <h2>{m.title}</h2>
         <p className="lede">{m.one}</p>
-        <span className="status">{m.status}</span>
-        <dl className="facts">
-          {m.tiles.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}
-        </dl>
-        {m.asOf && <p className="asof">{m.asOf}</p>}
-        {m.hook && <p className="hook"><b>Hardest problem</b>{m.hook}</p>}
+        {m.points && <ul className="pts">{m.points.map(p => <li key={p}>{p.split('**').map((t, k) => (k % 2 ? <b key={k}>{t}</b> : t))}</li>)}</ul>}
+        {m.status && <span className="status">{m.status}</span>}
+        {(m.tiles.length > 0 || m.growth) && <dl className="facts">
+          {m.tiles.map(([v, l], i) => (
+            <div key={l}>
+              <dt>{l}</dt><dd>{v}</dd>
+              {/* with a chart in the row, the date sits on the same line as the chart's dates */}
+              {i === 0 && m.growth && m.asOf && <span className="f-note">{m.asOf}</span>}
+            </div>
+          ))}
+          {m.growth && <Growth points={m.growth.points} title={m.growth.title} on={on} />}
+        </dl>}
+        {m.asOf && !m.growth && <p className="asof">{m.asOf}</p>}
         {m.tracks && (
           <ol className="tracks" aria-label="Selected tracks">
             {m.tracks.map(id => {
               const t = TRACK_BY_ID[id];
-              return <li key={id}><span className="no">{CATNO[id]}</span><span className="t">{t.name}</span><span className="g">{t.track!.genre} · {t.track!.length}</span></li>;
+              return <li key={id}><span className="t">{t.name}</span><span className="g">{t.track!.genre} · {t.track!.length}</span></li>;
             })}
           </ol>
         )}
-        {m.stack && <div className="stack">{m.stack.map(s => <span key={s}>{s}</span>)}</div>}
-        <div className="links">
-          {m.caseId && <button type="button" className="cta" onClick={() => actions.openCase(m.caseId!)}>Read the case study <span aria-hidden="true">→</span></button>}
-          {m.links.map(([l, url], i) => (
-            <a key={url} className={!m.caseId && i === 0 ? 'cta' : undefined} href={url} target="_blank" rel="noopener">{l} ↗</a>
-          ))}
-        </div>
+        {/* a long stack splits into two even rows instead of leaving one chip alone on the second */}
+        {m.stack && (m.stack.length > 6
+          ? <div className="stack-rows">{[m.stack.slice(0, Math.ceil(m.stack.length / 2)), m.stack.slice(Math.ceil(m.stack.length / 2))].map(row => (
+              <div className="stack" key={row[0]}>{row.map(s => <span key={s}>{s}</span>)}</div>
+            ))}</div>
+          : <div className="stack">{m.stack.map(s => <span key={s}>{s}</span>)}</div>)}
+        {m.links.length > 0 && (
+          <div className="links">
+            {m.links.map(([l, url]) => <a key={url} href={url} target="_blank" rel="noopener">{l} <Arrow dir="ne" /></a>)}
+          </div>
+        )}
+        {/* on its own row, fading in a second after the project arrives on screen */}
+        {m.caseId && (
+          <div className={`links more${on ? ' on' : ''}`}>
+            <button type="button" className="cta" onClick={() => actions.openCase(m.caseId!)}>How I built it <Arrow dir="right" /></button>
+          </div>
+        )}
       </div>
     </article>
   );
@@ -74,7 +163,9 @@ function faceThePointer(root: HTMLElement, x: number, y: number) {
     const b = vf.getBoundingClientRect();
     if (b.bottom < 0 || b.top > innerHeight) continue;
     const inside = x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
-    for (const img of vf.querySelectorAll<HTMLElement>('img')) {
+    // the same test drives the front screen's hover growth (CSS: .vf[data-near])
+    vf.toggleAttribute('data-near', inside);
+    for (const img of vf.querySelectorAll<HTMLElement>('.ph')) {
       const r = img.getBoundingClientRect();
       img.style.setProperty('--tx', inside ? clamp((x - (r.left + r.width / 2)) / 450).toFixed(3) : '0');
       img.style.setProperty('--ty', inside ? clamp((y - (r.top + r.height / 2)) / 450).toFixed(3) : '0');
@@ -82,11 +173,22 @@ function faceThePointer(root: HTMLElement, x: number, y: number) {
   }
 }
 
+const ARROW = { down: 'M8 2v11M3 8.5 8 13.5l5-5', se: 'M4 4l8 8M12 5v7H5', right: 'M2 8h11M8.5 3l5 5-5 5', ne: 'M4 12l8-8M5 4h7v7' };
+
+/** A drawn arrow, so it can be bolder than the font's glyph and sits on the text's centre line. */
+function Arrow({ dir }: { dir: 'down' | 'se' | 'right' | 'ne' }) {
+  return (
+    <svg className={`arw ${dir}`} viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+      <path d={ARROW[dir]} />
+    </svg>
+  );
+}
+
 const RAIL: [id: string, no: string, label: string][] = [
   ['log-intro', '00', 'Intro'],
   ...MISSIONS.map((m, i): [string, string, string] => [`log-${m.id}`, String(i + 1).padStart(2, '0'), m.title]),
   ['log-rest', String(MISSIONS.length + 1).padStart(2, '0'), 'More projects'],
-  ['log-end', '∗', 'Map'],
+  ['log-end', '∗', MAP_ENABLED ? 'Map' : 'Contact'],
 ];
 
 /**
@@ -140,7 +242,7 @@ export function MissionLog() {
   // End of the log: scrolling (or dragging) on past the bottom fills the meter, then the map takes over.
   useEffect(() => {
     const el = box.current;
-    if (!el || view !== 'log') return;
+    if (!el || view !== 'log' || !MAP_ENABLED) return;
     const atEnd = () => el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
     const set = (v: number) => {
       pullRef.current = Math.max(0, Math.min(1, v));
@@ -176,13 +278,15 @@ export function MissionLog() {
     if (view === 'log' && box.current && box.current.scrollTop > 0) box.current.scrollTo({ top: 0 });
   }, [view]);
 
+  // where the visitor is, as a project index: the intro counts as just before the first, the rest and the end as after the last
+  const activeNo = active === 'log-intro' ? -1 : (MISSIONS.findIndex(m => `log-${m.id}` === active) + 1 || MISSIONS.length + 1) - 1;
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
   const introDelay = (i: number) => ({ animationDelay: `${MS(T.logIntro * 1000 + i * 140)}ms` });
 
   return (
     <div className="log" ref={box} inert={view !== 'log'} aria-hidden={view !== 'log'}>
       <div className="log-veil" aria-hidden="true" />
-      <button type="button" className="log-skip rise" style={introDelay(5)} onClick={enterMap}>Skip to the map <span aria-hidden="true">↘</span></button>
+      {MAP_ENABLED && <button type="button" className="log-skip rise" style={introDelay(5)} onClick={enterMap}>Skip to the map <Arrow dir="se" /></button>}
 
       <nav className="log-rail rise" style={introDelay(5)} aria-label="Projects">
         <span className="fill" />
@@ -195,44 +299,40 @@ export function MissionLog() {
 
       <section className="log-intro" id="log-intro" data-focus="intro">
         <div className="intro-in">
-          <p className="eyebrow rise" style={introDelay(0)}>Portfolio</p>
-          <h1 className="rise" style={introDelay(1)}>Junsang Yoon,<br /><em>solo app developer.</em></h1>
-          <p className="lede rise" style={introDelay(2)}>I take products from idea to store launch on my own: design, app, backend, payments and the launch itself.</p>
-          <dl className="facts rise" style={introDelay(3)}>
-            {LOG_FACTS.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}
-          </dl>
-          <p className="begin rise" style={introDelay(4)}>
-            <button type="button" onClick={() => go(`log-${MISSIONS[0].id}`)}>See projects <i aria-hidden="true">↓</i></button>
+          <p className="eyebrow rise" style={introDelay(0)}>Cosmic Syntax</p>
+          <h1 className="rise" style={introDelay(1)}>Junsang Yoon,<br /><em>software engineer.</em></h1>
+          <p className="lede rise" style={introDelay(2)}>Building products from idea to launch.</p>
+          <p className="begin rise" style={introDelay(3)}>
+            <button type="button" onClick={() => go(`log-${MISSIONS[0].id}`)}>See projects <Arrow dir="down" /></button>
           </p>
         </div>
       </section>
 
       {MISSIONS.map((m, i) => (
         <section key={m.id} id={`log-${m.id}`} className={m.side === 'r' ? 'r' : undefined} data-focus={m.focus}>
-          <Card m={m} no={i + 1} />
+          <Card m={m} no={i + 1} on={active === `log-${m.id}`} near={Math.abs(i - activeNo) <= 1} />
         </section>
       ))}
 
       <section id="log-rest" className="c" data-focus="rest">
         <div className="rest chart">
-          <p className="eyebrow">More projects</p>
-          <h2>Smaller tools, work in progress, experiments</h2>
-          <p>Everything else I've started since March 2026. Each one is a star on the map.</p>
+          <h2>More projects</h2>
           <div className="grid">
             {REST_IDS.map(id => {
               const p = BYID[id];
               return (
                 <article className="mini" key={id}>
-                  <div className="top"><span>{CATS[p.cat].label}</span><span>{CATNO[id]}</span></div>
+                  <div className="top"><span>{CATS[p.cat].label}</span></div>
                   <b>{p.name}</b><p>{p.one}</p>
                   <span className={`st${p.status === 'live' ? ' live' : ''}`}>{p.statusText}</span>
+                  <div className="stack">{p.stack.map(s => <span key={s}>{s}</span>)}</div>
                 </article>
               );
             })}
             <article className="mini">
               <div className="top"><span>Lab · Web · Mobile</span><span>+{REST_MORE}</span></div>
               <b>Prototypes and lab work</b>
-              <p>A chart-pattern trading bot, an L-system tree generator, music theory lessons and more.</p>
+              <p>A chart-pattern trading bot, an L-system tree generator, music theory lessons, and more.</p>
               <span className="st">On the map</span>
             </article>
           </div>
@@ -240,14 +340,24 @@ export function MissionLog() {
       </section>
 
       <section id="log-end" className="log-end" data-focus="map">
-        <p className="eyebrow">All projects</p>
-        <h2>Everything, <em>on one map.</em></h2>
-        <p>Every project and track is a star on the map behind this page.</p>
-        <div className="pull" style={{ '--pull': `${Math.round(pull * 100)}%` } as React.CSSProperties}>
-          <span>{pull > 0 ? 'Opening the map…' : 'Keep scrolling'}</span>
-          <span className="meter"><i /></span>
+        <p className="eyebrow">Contact</p>
+        <h2>Looking for a team <em>to build with.</em></h2>
+        <p>B.S. in Computer Science at UC Irvine, graduating December 2026.</p>
+        <div className="links contact">
+          {PROFILE.email && <a href={`mailto:${PROFILE.email}`}>Email <Arrow dir="ne" /></a>}
+          <a href={PROFILE.github.url} target="_blank" rel="noopener">GitHub <Arrow dir="ne" /></a>
+          {PROFILE.linkedin && <a href={PROFILE.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow dir="ne" /></a>}
+          {PROFILE.resumeUrl && <a href={PROFILE.resumeUrl} target="_blank" rel="noopener">Résumé <Arrow dir="ne" /></a>}
         </div>
-        <button type="button" className="enter" onClick={enterMap}>Open the map <span aria-hidden="true">→</span></button>
+        {MAP_ENABLED && (
+          <>
+            <div className="pull" style={{ '--pull': `${Math.round(pull * 100)}%` } as React.CSSProperties}>
+              <span>{pull > 0 ? 'Opening the map…' : 'Keep scrolling'}</span>
+              <span className="meter"><i /></span>
+            </div>
+            <button type="button" className="enter" onClick={enterMap}>Open the map <span aria-hidden="true">→</span></button>
+          </>
+        )}
         <p className="log-foot">© 2026 Cosmic Syntax by Junsang Yoon</p>
       </section>
     </div>

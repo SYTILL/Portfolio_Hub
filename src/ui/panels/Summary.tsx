@@ -1,7 +1,7 @@
-import { FIRST_YEAR, SHIPPED, SINCE } from '../../data/projects';
+import { APPS, SHIPPED } from '../../data/projects';
 
 const STATS: [number, string][] = [
-  [SINCE.length, `projects started in ${FIRST_YEAR}`],
+  [APPS.length, 'projects built'],
   [SHIPPED.length, 'shipped or live'],
   [4, 'platforms: iOS, Android, Windows, Web'],
   [4, 'languages: TypeScript, JavaScript, C#, Python'],

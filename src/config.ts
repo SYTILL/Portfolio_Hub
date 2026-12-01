@@ -20,6 +20,9 @@ export const DEFAULTS = {
 export type ConfigKey = keyof typeof DEFAULTS;
 
 // The tuning panel shows in `npm run dev`, or on the live site with ?tune in the URL.
+/** The full star map (docks, panels, free camera) behind the page. Off while it is reworked: the page ends on the contact section. */
+export const MAP_ENABLED = false;
+
 export const TUNER_ON = import.meta.env.DEV || new URLSearchParams(location.search).has('tune');
 export const TUNE_KEY = 'cs-atlas-tune-v1';
 

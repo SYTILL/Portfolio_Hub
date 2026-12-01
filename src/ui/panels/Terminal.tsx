@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { CATS, PROJECTS, SHIPPED, SINCE, newest, ym, type CatKey } from '../../data/projects';
+import { APPS, CATS, PROJECTS, SHIPPED, newest, ym, type CatKey } from '../../data/projects';
 import { PROFILE } from '../../data/profile';
 import { actions } from '../../state';
 
@@ -46,7 +46,7 @@ function respond(raw: string): ReactNode[] | 'clear' {
       actions.home();
       return ['Back to the full map.'];
     case 'whoami':
-      return [`${PROFILE.name}. ${PROFILE.tagline}`, `${SINCE.length} projects since March 2026, ${SHIPPED.length} of them shipped.`];
+      return [`${PROFILE.name}. ${PROFILE.tagline}`, `${APPS.length} projects, ${SHIPPED.length} of them shipped.`];
     case 'contact':
       return [
         ...(PROFILE.email ? [<><K>email</K>{PROFILE.email}</>] : []),

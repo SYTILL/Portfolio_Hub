@@ -5,7 +5,9 @@ export const PROFILE = {
   tagline: 'An app developer who takes products from idea to store launch, solo.',
   status: 'Looking for a team to build with',
   focus: 'Mobile · Desktop · Web',
-  email: '',
+  email: 'junsang234@gmail.com',
   resumeUrl: '',
   github: { label: 'github.com/SYTILL', url: 'https://github.com/SYTILL' },
+  // TODO: LinkedIn profile URL (empty hides it)
+  linkedin: '',
 };

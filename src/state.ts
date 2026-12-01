@@ -1,3 +1,4 @@
+import { MAP_ENABLED } from './config';
 import { useSyncExternalStore } from 'react';
 import { BYID, type CatKey } from './data/projects';
 
@@ -14,8 +15,8 @@ interface AppState {
   view: 'log' | 'map';
 }
 
-// A link to #map skips the log.
-const startView: AppState['view'] = typeof location !== 'undefined' && location.hash === '#map' ? 'map' : 'log';
+// A link to #map skips the log (while the map is enabled).
+const startView: AppState['view'] = MAP_ENABLED && typeof location !== 'undefined' && location.hash === '#map' ? 'map' : 'log';
 let state: AppState = { focus: null, sel: null, hover: null, hintCat: null, caseId: null, view: startView };
 const subs = new Set<() => void>();
 

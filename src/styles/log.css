@@ -21,6 +21,13 @@
 
 /* fixed chrome: skip (top right) and the progress rail (left) */
 .log-skip{position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:inline-flex;align-items:center;gap:8px;padding:7px 12px;font:inherit;font-size:14.5px;line-height:1;letter-spacing:.06em;color:var(--gold);background:linear-gradient(rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,rgba(13,21,40,.4);border:1px solid var(--line);cursor:pointer}
+/* contact links, always in the top-right corner (the map skip button moves under them when the map is on) */
+.log-reach{position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;padding:3px;border:1px solid var(--line);background:linear-gradient(rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,rgba(13,21,40,.55)}
+.log-reach a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:14px;line-height:1;letter-spacing:.06em;color:var(--sub);text-decoration:none;transition:color .2s ease,background-color .2s ease}
+.log-reach a:hover,.log-reach a:focus-visible{color:var(--gold-hi);background:rgba(216,189,126,.12)}
+.log-reach a + a{border-left:1px solid var(--line)}
+.log-reach .arw{width:11px;height:11px}
+.log-reach ~ .log-skip{top:calc(58px + env(safe-area-inset-top,0px))}
 .log-skip:hover{color:var(--gold-hi);border-color:var(--gold);background-color:rgba(13,21,40,.6)}
 .log-rail{position:fixed;z-index:3;left:max(22px,env(safe-area-inset-left,0px));top:50%;translate:0 -50%;display:grid;gap:18px;padding-left:16px}
 .log-rail::before{content:"";position:absolute;left:3px;top:6px;bottom:6px;width:1px;background:var(--line-soft)}
@@ -101,6 +108,11 @@
 .log .tracks .g{font-size:13.5px;font-style:italic;color:var(--muted);white-space:nowrap}
 
 /* the rest */
+.log .exp{width:min(980px,100%);display:grid;gap:22px}
+.log .exp > h2{margin:0;font-weight:500;font-size:clamp(30px,3.6vw,42px);line-height:1.05;text-shadow:0 0 24px #000}
+.log section .exp .p-text.job{max-width:720px;grid-column:auto;grid-row:auto}
+.log .exp .job h3{margin:0;font-weight:400;font-size:clamp(34px,3.6vw,48px);line-height:1;text-shadow:0 0 24px #000}
+.log .exp .job h3 span{font-size:.5em;color:var(--sub)}
 .log .rest{width:min(980px,100%);padding:clamp(20px,2.6vw,30px);display:grid;gap:18px}
 .log .rest h2{margin:0;font-weight:500;font-size:clamp(30px,3.6vw,42px);line-height:1.05}
 .log .rest > p{margin:-6px 0 0;color:var(--sub)}
@@ -153,6 +165,7 @@
   .log .shots img{height:140px}
   .log .facts dd{font-size:34px}
   .log-skip{font-size:13.5px;padding:6px 10px}
+  .log-reach a{font-size:13px;padding:5px 8px}
 }
 @media (prefers-reduced-motion:reduce){.log .links.more{translate:none;transition-duration:0s}.log .rise,.log .begin .arw,.log .links .cta .arw{animation:none}.log,.cs .cs-ui,.log-rail .fill{transition:none}}
 /* in the log the map is scenery: no constellation or star names behind the cards */

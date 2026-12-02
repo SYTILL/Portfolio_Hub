@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MAP_ENABLED, MS, T } from '../config';
+import { EXPERIENCE } from '../data/experience';
 import { PROFILE } from '../data/profile';
 import { CASES } from '../data/cases';
 import { MISSIONS, REST_IDS, REST_MORE, TRACK_BY_ID, type Mission } from '../data/missions';
@@ -187,7 +188,8 @@ function Arrow({ dir }: { dir: 'down' | 'se' | 'right' | 'ne' }) {
 const RAIL: [id: string, no: string, label: string][] = [
   ['log-intro', '00', 'Intro'],
   ...MISSIONS.map((m, i): [string, string, string] => [`log-${m.id}`, String(i + 1).padStart(2, '0'), m.title]),
-  ['log-rest', String(MISSIONS.length + 1).padStart(2, '0'), 'More projects'],
+  ['log-exp', String(MISSIONS.length + 1).padStart(2, '0'), 'Experience'],
+  ['log-rest', String(MISSIONS.length + 2).padStart(2, '0'), 'More projects'],
   ['log-end', '∗', MAP_ENABLED ? 'Map' : 'Contact'],
 ];
 
@@ -286,6 +288,12 @@ export function MissionLog() {
   return (
     <div className="log" ref={box} inert={view !== 'log'} aria-hidden={view !== 'log'}>
       <div className="log-veil" aria-hidden="true" />
+      <nav className="log-reach rise" style={introDelay(4)} aria-label="Contact">
+        {PROFILE.email && <a href={`mailto:${PROFILE.email}`}>Email</a>}
+        <a href={PROFILE.github.url} target="_blank" rel="noopener">GitHub <Arrow dir="ne" /></a>
+        {PROFILE.linkedin && <a href={PROFILE.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow dir="ne" /></a>}
+        {PROFILE.resumeUrl && <a href={PROFILE.resumeUrl} target="_blank" rel="noopener">Résumé <Arrow dir="ne" /></a>}
+      </nav>
       {MAP_ENABLED && <button type="button" className="log-skip rise" style={introDelay(5)} onClick={enterMap}>Skip to the map <Arrow dir="se" /></button>}
 
       <nav className="log-rail rise" style={introDelay(5)} aria-label="Projects">
@@ -313,6 +321,23 @@ export function MissionLog() {
           <Card m={m} no={i + 1} on={active === `log-${m.id}`} near={Math.abs(i - activeNo) <= 1} />
         </section>
       ))}
+
+      {/* paid work, laid out like a project: text on the sky, no screenshots */}
+      <section id="log-exp" className="c" data-focus="rest">
+        <div className="exp">
+          <h2>Experience</h2>
+          {EXPERIENCE.map(j => (
+            <article className="p-text job" key={j.company}>
+              <p className="eyebrow">{j.period}</p>
+              <h3>{j.company} <span>· {j.where}</span></h3>
+              <p className="lede">{j.role}. {j.about}</p>
+              <ul className="pts">{j.points.map(p => <li key={p}>{p.split('**').map((t, k) => (k % 2 ? <b key={k}>{t}</b> : t))}</li>)}</ul>
+              <div className="stack">{j.stack.map(s => <span key={s}>{s}</span>)}</div>
+              {j.links?.length ? <div className="links">{j.links.map(([l, url]) => <a key={url} href={url} target="_blank" rel="noopener">{l} <Arrow dir="ne" /></a>)}</div> : null}
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section id="log-rest" className="c" data-focus="rest">
         <div className="rest chart">

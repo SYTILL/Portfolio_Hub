@@ -36,9 +36,9 @@ export const MISSIONS: Mission[] = [
     id: 'beonyeok', focus: 'beonyeok', side: 'r',
     meta: `Mobile · Mar 2026 – present`,
     title: 'Beonyeok', one: 'An app for learning Korean through K-pop lyrics,\non the App Store and Google Play.',
-    // App Store Connect impressions since launch (cumulative), read Nov 22, 2026
+    // App Store Connect impressions since launch (cumulative), read Dec 2, 2026
     // registered users are shown by the growth chart below the tiles
-    tiles: [['68.2K', 'App Store impressions']],
+    tiles: [['72.9K', 'App Store impressions']],
     asOf: `As of ${BEONYEOK_USERS_AS_OF}`,
     growth: { title: 'Registered users', points: BEONYEOK_USERS },
     // screen recordings: home, lyric study, recently added, saved words, a song's page, a quiz, song requests

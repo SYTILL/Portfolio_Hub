@@ -9,6 +9,5 @@ export const PROFILE = {
   // Public copy without the phone number, made by ../resume/make_pdfs.py
   resumeUrl: `${import.meta.env.BASE_URL}Junsang_Yoon_Resume.pdf`,
   github: { label: 'github.com/SYTILL', url: 'https://github.com/SYTILL' },
-  // TODO: LinkedIn profile URL (empty hides it)
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/junsangyoon',
 };

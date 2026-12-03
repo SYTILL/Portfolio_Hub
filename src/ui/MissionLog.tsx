@@ -348,7 +348,8 @@ export function MissionLog() {
             <article className="p-text job" key={j.company}>
               <p className="eyebrow">{j.period}</p>
               <h3>{j.company} <span>· {j.where}</span></h3>
-              <p className="lede">{j.role}. {j.about}</p>
+              <p className="lede">{j.role}</p>
+              <p className="about">{j.about}</p>
               <ul className="pts">{j.points.map(p => <li key={p}>{p.split('**').map((t, k) => (k % 2 ? <b key={k}>{t}</b> : t))}</li>)}</ul>
               <div className="stack">{j.stack.map(s => <span key={s}>{s}</span>)}</div>
               {j.links?.length ? <div className="links">{j.links.map(([l, url]) => <a key={url} href={url} target="_blank" rel="noopener">{l} <Arrow dir="ne" /></a>)}</div> : null}
@@ -376,7 +377,7 @@ export function MissionLog() {
               <div className="top"><span>Lab · Web · Mobile</span><span>+{REST_MORE}</span></div>
               <b>Prototypes and lab work</b>
               <p>A chart-pattern trading bot, an L-system tree generator, music theory lessons, and more.</p>
-              <span className="st">On the map</span>
+              {MAP_ENABLED && <span className="st">On the map</span>}
             </article>
           </div>
         </div>

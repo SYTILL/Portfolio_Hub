@@ -18,11 +18,11 @@ export const CASES: Record<string, CaseFile> = {
         body: 'Supabase showed 8.31 GB of egress against a 5 GB limit, for a 50 MB database. Album covers were downloading again every hour because storage sent a one-hour cache header and the app’s image cache was too small. I fixed it with long cache headers, thumbnails, disk caching, a 24-hour query cache, and a song list cut from 3.4 MB to 90 KB.',
       },
       {
-        title: 'Faster song requests made users angrier',
-        body: 'Users could keep one request open and add another once it was filled. Ratings dropped anyway, over slow requests. It was loss aversion: a waiting request felt like all the songs they could have asked for. Limiting each user to one request in total ended the complaints.',
+        title: 'Fewer song requests, fewer complaints',
+        body: 'Users could keep one request open and add a new one each time it was filled. Ratings still dropped, with complaints that requests were slow. It was loss aversion: every waiting request felt like a song they were owed. Limiting each user to one request in total ended the complaints.',
       },
     ],
-    result: ['41% of users found the app by searching the App Store'],
+    result: ['About 40% of users found the app by searching the App Store'],
     shots: [
       { file: '1.webp', alt: 'Home screen with recently added songs and saved songs', kind: 'phone' },
       { file: '2.webp', alt: 'Lyric study screen with Korean lines, romanization, and translation', kind: 'phone' },
@@ -34,7 +34,7 @@ export const CASES: Record<string, CaseFile> = {
 
   studio: {
     role: 'Solo · pipeline, backend, admin UI, and video',
-    period: '2026 – present',
+    period: 'Mar 2026 – present',
     built: [
       'Lyrics and album art from NetEase, audio picked from YouTube by length match, and lyric timing aligned with stable-whisper',
       'Lyric videos and Shorts rendered from React components with Remotion, colored from the album art',
@@ -42,7 +42,7 @@ export const CASES: Record<string, CaseFile> = {
     hard: [
       {
         title: 'Checking an LLM without checking it by hand',
-        body: 'I used to review every phase of the pipeline myself. Validation steps between phases now send back only the parts that fail. Repeated lyric lines are analysed once, and words already in the dictionary never reach the LLM. The pipeline runs in half the time.',
+        body: 'I used to review every phase of the pipeline myself. Validation steps between phases now send back only the parts that fail. Repeated lyric lines are analyzed once, and words already in the dictionary never reach the LLM. The pipeline runs in half the time.',
       },
       {
         title: 'Uploads that fail halfway',
@@ -65,15 +65,15 @@ export const CASES: Record<string, CaseFile> = {
     period: 'Jun 2026 – present',
     hard: [
       {
-        title: 'The lock-screen Stop button',
-        body: 'iOS always adds a Stop button to the lock screen, so a sleepy user could silence the alarm without opening the app. I closed it in three layers: Stop opens the app, it also schedules a second ring 15 seconds later that only the mission screen cancels, and while a mission runs the app keeps pushing a ring into the future, so force-quitting brings the alarm back.',
+        title: 'The lock-screen stop button',
+        body: 'iOS always adds a stop button to the lock screen, so a sleepy user could silence the alarm without opening the app. I closed it in three layers: the stop button opens the app, it also schedules a second ring 15 seconds later that only the mission screen cancels, and while a mission runs the app keeps pushing a ring into the future, so force-quitting brings the alarm back.',
       },
       {
         title: 'Alarms that multiplied',
         body: 'iOS issues a new ID every time an alarm is scheduled, and Android’s reschedule-after-ringing logic was also running on iOS, so each ring cloned the alarm. Old IDs are now cleared first, and rescheduling runs only on Android.',
       },
     ],
-    result: ['Android alarms tested on real devices; iOS is complete in code'],
+    result: ['Android exact alarms tested on real devices; iOS is complete in code'],
     shots: [
       { file: '1.webp', alt: 'No more boring, repetitive missions', kind: 'poster' },
       { file: '2.webp', alt: 'Unexpected missions every morning', kind: 'poster' },
@@ -97,7 +97,7 @@ export const CASES: Record<string, CaseFile> = {
   },
 
   bapago: {
-    role: 'Frontend lead · team of 7 (PM, designer, 2 frontend, 3 backend)',
+    role: 'Frontend Lead · team of 7 (PM, designer, 2 frontend, 3 backend)',
     period: 'Jan – Jul 2025',
     built: [
       'The Next.js app structure, split into frontend and backend',

@@ -20,7 +20,7 @@ export const EXPERIENCE: Job[] = [
     about: 'An e-commerce reseller selling across Korean online marketplaces.',
     points: [
       '**5 Python tools** used in daily operations, cutting tasks that took 2–3 hours to about 5 minutes',
-      '**Bulk product uploads** to a multi-marketplace listing service, from a desktop app',
+      '**Bulk image replacement** on a multi-marketplace listing service, from a desktop app',
       '**Competitor research**: best-selling products scraped into Excel with images',
       '**Image server move**: product pages rewritten across 3 Korean marketplaces',
     ],

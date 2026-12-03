@@ -34,7 +34,7 @@ const beonyeok = BYID.beonyeok;
 export const MISSIONS: Mission[] = [
   {
     id: 'beonyeok', focus: 'beonyeok', side: 'r',
-    meta: `Mobile · Mar 2026 – now`,
+    meta: `Mobile · Mar 2026 – present`,
     title: 'Beonyeok', one: 'An app for learning Korean through K-pop lyrics,\non the App Store and Google Play.',
     // App Store Connect impressions since launch (cumulative), read Nov 22, 2026
     // registered users are shown by the growth chart below the tiles
@@ -49,7 +49,6 @@ export const MISSIONS: Mission[] = [
     caseId: 'beonyeok',
   },
   {
-    // TODO: confirm the start month
     id: 'studio', focus: 'studio', side: 'l',
     meta: `Web · Internal tool`,
     title: 'Beonyeok Studio', one: 'The internal tool behind Beonyeok.',
@@ -71,8 +70,8 @@ export const MISSIONS: Mission[] = [
   },
   {
     id: 'badmorning', focus: 'badmorning', side: 'r',
-    meta: `Mobile · Jun 2026 – now`,
-    title: 'Bad Morning', one: 'An alarm app with trolly wake-up missions,\nlaunching soon on Android and iOS.',
+    meta: `Mobile · Jun 2026 – present`,
+    title: 'Bad Morning', one: 'An alarm app with goofy wake-up missions,\nlaunching soon on Android and iOS.',
     points: [
       '**Every alarm escape blocked**: stop button, force quit, and volume',
       '**20+ hand-designed wake-up missions**',
@@ -87,7 +86,7 @@ export const MISSIONS: Mission[] = [
   },
   {
     id: 'site', focus: 'site', side: 'l',
-    meta: `Web · May 2026 – now`,
+    meta: `Web · May 2026 – present`,
     title: 'bangusukdev.com', one: 'The website for all my products.',
     points: [
       '**7 products in one site**, each in its own style',
@@ -96,8 +95,8 @@ export const MISSIONS: Mission[] = [
     ],
     tiles: [],
     // the home page, then each product's landing page (captured from the live site)
-    shots: { kind: 'wide', project: 'site', files: ['l1.webp', 'l2.webp', 'l3.webp', 'l4.webp', 'l7.webp', 'l5.webp', 'l6.webp'],
-      captions: ['Home', 'Beonyeok', 'Bad Morning', 'Nodt', 'Agent Status', 'PitchView', 'FastScreenRecorder'] },
+    shots: { kind: 'wide', project: 'site', files: ['l1.webp', 'l2.webp', 'l3.webp', 'l4.webp', 'l7.webp', 'l5.webp', 'l6.webp', 'l8.webp'],
+      captions: ['Home', 'Beonyeok', 'Bad Morning', 'Nodt', 'Agent Status', 'PitchView', 'FastScreenRecorder', 'Katok Diary'] },
     stack: BYID.site.stack,
     links: BYID.site.links!,
     caseId: 'site',
@@ -107,14 +106,14 @@ export const MISSIONS: Mission[] = [
     meta: `Web · Jan – Jul 2025`,
     title: 'Bapago', one: 'A swipe-based restaurant picker,\nbuilt by a 7-person team at LikeLion UCI.',
     points: [
-      '**Led the frontend** and wrote half of the codebase',
+      '**Led the frontend** and wrote about half of the codebase',
       '**Mock APIs first**, so the frontend never waited on the backend',
       '**Shared filter state** across home, favorites, and profile',
     ],
     tiles: [],
     // run locally against a stand-in for the backend; restaurant data is the repo's own sample set
     shots: { kind: 'wide', project: 'bapago', files: ['b1.webp', 'b2.webp', 'b3.webp', 'b4.webp', 'b5.webp'],
-      captions: ['Card view', 'Restaurant details', 'List view', 'Filters', 'Log in'] },
+      captions: ['Card view', 'Restaurant details', 'List view', 'Filters', 'Log-in'] },
     stack: BYID.bapago.stack,
     links: BYID.bapago.links!,
     caseId: 'bapago',
@@ -131,7 +130,7 @@ export const MISSIONS: Mission[] = [
     tiles: [],
     // run locally (SQLite in place of Postgres), with links shown under the original domain
     shots: { kind: 'wide', project: 'urlcomp', files: ['u1.webp', 'u2.webp', 'u3.webp', 'u4.webp'],
-      captions: ['Shortening a link', 'Profile and plans', 'Home', 'Log in and sign up'] },
+      captions: ['Shortening a link', 'Profile and plans', 'Home', 'Log-in and sign-up'] },
     stack: BYID.urlcomp.stack,
     links: BYID.urlcomp.links!,
     caseId: 'urlcomp',

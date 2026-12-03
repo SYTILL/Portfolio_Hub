@@ -177,6 +177,24 @@ function faceThePointer(root: HTMLElement, x: number, y: number) {
 const ARROW = { down: 'M8 2v11M3 8.5 8 13.5l5-5', se: 'M4 4l8 8M12 5v7H5', right: 'M2 8h11M8.5 3l5 5-5 5', ne: 'M4 12l8-8M5 4h7v7' };
 
 /** A drawn arrow, so it can be bolder than the font's glyph and sits on the text's centre line. */
+/** The page's closing call to action: the email address itself, with a copy button for webmail users.
+ *  The other links (GitHub, LinkedIn, résumé) live in the corner, so they are not repeated here. */
+function MailLine({ email }: { email: string }) {
+  const [copied, setCopied] = useState<'' | 'ok' | 'fail'>('');
+  useEffect(() => {
+    if (!copied) return;
+    const id = setTimeout(() => setCopied(''), 1800);
+    return () => clearTimeout(id);
+  }, [copied]);
+  const copy = () => navigator.clipboard?.writeText(email).then(() => setCopied('ok'), () => setCopied('fail')) ?? setCopied('fail');
+  return (
+    <p className="mail-line">
+      <a href={`mailto:${email}`}>{email}</a>
+      <button type="button" onClick={copy} aria-live="polite">{copied === 'ok' ? 'Copied' : copied === 'fail' ? 'Select to copy' : 'Copy'}</button>
+    </p>
+  );
+}
+
 function Arrow({ dir }: { dir: 'down' | 'se' | 'right' | 'ne' }) {
   return (
     <svg className={`arw ${dir}`} viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
@@ -368,12 +386,7 @@ export function MissionLog() {
         <p className="eyebrow">Contact</p>
         <h2>Looking for a team <em>to build with.</em></h2>
         <p>B.S. in Computer Science at UC Irvine, graduating December 2026.</p>
-        <div className="links contact">
-          {PROFILE.email && <a href={`mailto:${PROFILE.email}`}>Email <Arrow dir="ne" /></a>}
-          <a href={PROFILE.github.url} target="_blank" rel="noopener">GitHub <Arrow dir="ne" /></a>
-          {PROFILE.linkedin && <a href={PROFILE.linkedin} target="_blank" rel="noopener">LinkedIn <Arrow dir="ne" /></a>}
-          {PROFILE.resumeUrl && <a href={PROFILE.resumeUrl} target="_blank" rel="noopener">Résumé <Arrow dir="ne" /></a>}
-        </div>
+        {PROFILE.email && <MailLine email={PROFILE.email} />}
         {MAP_ENABLED && (
           <>
             <div className="pull" style={{ '--pull': `${Math.round(pull * 100)}%` } as React.CSSProperties}>

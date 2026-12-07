@@ -85,7 +85,23 @@ export const MISSIONS: Mission[] = [
     caseId: 'badmorning',
   },
   {
-    id: 'site', focus: 'site', side: 'l',
+    id: 'goose', focus: 'goose', side: 'l',
+    meta: `Game · May – Dec 2025`,
+    title: 'Goose Game', one: 'A 2D wave-survival game with a card shop,\nbuilt in Unity.', status: 'Paused · core systems built, art unfinished',
+    points: [
+      '**Every card can be undone**: selling runs its effects in reverse',
+      '**One class per character**, on a shared base for movement and aim',
+      '**Pooled combat**: enemies, hits, and effects are reused, not created',
+    ],
+    tiles: [['~12,400', 'lines of C#'], ['28', 'card effect types']],
+    // no finished art yet, so the architecture diagram (drawn from the source) stands in for screenshots
+    shots: { kind: 'wide', project: 'goose', files: ['1.webp'], aspect: 2200 / 1380, captions: ['System architecture'] },
+    stack: BYID.goose.stack,
+    links: [],
+    caseId: 'goose',
+  },
+  {
+    id: 'site', focus: 'site', side: 'r',
     meta: `Web · May 2026 – present`,
     title: 'bangusukdev.com', one: 'The website for all my products.',
     points: [
@@ -102,7 +118,7 @@ export const MISSIONS: Mission[] = [
     caseId: 'site',
   },
   {
-    id: 'bapago', focus: 'bapago', side: 'r',
+    id: 'bapago', focus: 'bapago', side: 'l',
     meta: `Web · Jan – Jul 2025`,
     title: 'Bapago', one: 'A swipe-based restaurant picker,\nbuilt by a 7-person team at LikeLion UCI.',
     points: [
@@ -119,7 +135,7 @@ export const MISSIONS: Mission[] = [
     caseId: 'bapago',
   },
   {
-    id: 'urlcomp', focus: 'urlcomp', side: 'l',
+    id: 'urlcomp', focus: 'urlcomp', side: 'r',
     meta: `Web · Sep – Oct 2024`,
     title: 'url-compressr', one: 'A URL shortener with accounts,\nall hand-written in 3 weeks.', status: 'Domain expired · code on GitHub',
     points: [

@@ -48,10 +48,11 @@ export function CaseFile() {
             <p className="case-meta"><span>{c.role}</span><span>{c.period}</span></p>
           </div>
           {c.built?.length ? <section className="case-sec"><h3>Built</h3><ul className="d-pts">{c.built.map(b => <li key={b}>{b}</li>)}</ul></section> : null}
-          <section className="case-sec">
+          {c.hard?.length ? <section className="case-sec">
             <h3>Hard problems</h3>
             {c.hard.map(h => <div className="hard" key={h.title}><h4>{h.title}</h4><p>{h.body}</p></div>)}
-          </section>
+          </section> : null}
+          {c.learned ? <section className="case-sec"><h3>What I learned</h3><div className="hard"><p>{c.learned}</p></div></section> : null}
           {c.result?.length ? <section className="case-sec"><h3>Result</h3><ul className="d-pts">{c.result.map(r => <li key={r}>{r}</li>)}</ul></section> : null}
         </div>
       </article>

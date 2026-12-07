@@ -85,30 +85,11 @@ export const CASES: Record<string, CaseFile> = {
     role: 'Solo code, game design, UI design, and art direction · illustrations by a collaborator',
     period: 'May – Dec 2025',
     built: [
-      'Unity 6 with URP 2D, run by a game state machine (title, lobby, in game, game over) with 0.5×, 1×, and 2× speed',
       'Card and skill text from Unity Localization tables synced with Google Sheets, with 9 locales set up',
       'Debug tools that spawn enemies and change the time scale during play, for balancing',
     ],
-    hard: [
-      {
-        title: 'Cards that can be undone',
-        body: 'Each of the 28 card effect types takes a reverse flag, so selling a card runs the same effects backwards. Upgrades carry the previous tier’s value and apply only the difference, so stats never drift after many buys and sells.',
-      },
-      {
-        title: 'A fair, tunable shop',
-        body: 'The card pool keeps cumulative probabilities and picks with a binary search. Special cards are scaled by their own chance with a pity counter, locked slots survive a reroll, and a reroll retries to avoid showing the same card twice.',
-      },
-      {
-        title: 'A new character without touching the rest',
-        body: 'A character’s update calls one method on its action set. The base class handles movement, finding the closest enemy, and aiming; each character overrides only its attacks and skills, and every hit comes from a shared hitbox pool.',
-      },
-      {
-        title: 'Status effects that stack',
-        body: 'Seven effects, from burn and freeze to darkness, keep one timer per stack with a cap per type. At the cap, the stack nearest to expiring is refreshed; permanent effects drop the oldest instead.',
-      },
-    ],
+    learned: 'This was my first project where this many systems depend on each other: waves, combat, cards, stats, and the UI all reach into one another. Bugs kept turning up far from their cause, and fixing them took a long time. It taught me that getting the overall structure right from the start matters more than any single feature.',
     result: [
-      'About 12,400 lines of C# across 98 scripts',
       'Paused in Dec 2025: apps let me ship and learn from real users much faster than a game, and the illustrations depended on a collaborator’s time',
     ],
     shots: [

@@ -32,7 +32,9 @@ export interface CaseFile {
   role: string;
   period: string;
   built?: string[];
-  hard: { title: string; body: string }[];
+  hard?: { title: string; body: string }[];
+  /** A short reflection, for work whose story is the lesson rather than a list of problems. */
+  learned?: string;
   result?: string[];
   /** Not shown in the panel; alt text for the carousel screenshots. */
   shots: Shot[];

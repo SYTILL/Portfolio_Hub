@@ -92,7 +92,7 @@ export const MISSIONS: Mission[] = [
       '**Game loop**: title, lobby, battle, and game over, at 0.5×, 1×, or 2× speed',
       '**Wave combat**: enemy spawning and movement, pooled hitboxes, damage numbers',
       '**Card system**: rarities, weighted card pools, 28 effect types, shop, inventory, collection',
-      '**Three playable characters**, each with its own attacks and skills',
+      '**Unique characters**, each with its own attacks and skills',
       '**Status effects and stats**: 7 stacking effects and per-character stat sheets',
       '**Localization** with templated text, achievements, settings, and debug tools',
     ],

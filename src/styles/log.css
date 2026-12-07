@@ -237,8 +237,8 @@
 .log .vf.wide .slide[data-o="1"]{translate:-22% -50%}
 .log .vf.wide .slide[data-o="-1"]{translate:-78% -50%}
 .log .vf .slide[data-o="1"]:hover,.log .vf .slide[data-o="-1"]:hover{opacity:.7}
-.log .vf-cap{position:absolute;left:16px;bottom:12px;z-index:4;font-size:13px;color:var(--sub);pointer-events:none}
-.log .vf-count{position:absolute;right:16px;bottom:12px;z-index:4;font-size:13px;letter-spacing:.08em;color:var(--muted);font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
+.log .vf-cap{position:absolute;left:16px;bottom:12px;z-index:4;font-size:16px;color:var(--sub);pointer-events:none}
+.log .vf-count{position:absolute;right:16px;bottom:12px;z-index:4;font-size:15px;letter-spacing:.08em;color:var(--muted);font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
 .log .vf .slide:not([data-o="0"]) .ph{transform:none}
 @media (prefers-reduced-motion:reduce){.log .vf .slide,.log .vf .ph{transition:none}}
 

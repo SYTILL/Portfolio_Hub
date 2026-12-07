@@ -111,7 +111,10 @@ export const CASES: Record<string, CaseFile> = {
       'About 12,400 lines of C# across 98 scripts',
       'Paused in Dec 2025: apps let me ship and learn from real users much faster than a game, and the illustrations depended on a collaborator’s time',
     ],
-    shots: [{ file: '1.webp', alt: 'System architecture: the combat loop and the card shop loop meet at character stats', kind: 'window' }],
+    shots: [
+      { file: '1.webp', alt: 'System architecture: the combat loop and the card shop loop meet at character stats', kind: 'window' },
+      { file: '2.webp', alt: 'The game’s script folders, with every C# file and the line count of each folder', kind: 'window' },
+    ],
   },
 
   site: {

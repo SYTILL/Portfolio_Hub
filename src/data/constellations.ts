@@ -19,7 +19,7 @@ export const CONSTELLATIONS: Record<CatKey, ConstellationInfo> = {
     about: [
       'Single-purpose Windows apps that do one job quickly: notes that open into one another, a screen recorder that starts with one key, and a live view of the notes in whatever your PC is playing.',
       'Each one is built with whatever fits the job: Tauri and React, C# with FFmpeg, or Python.',
-      'Goose Game, a 2D wave-survival game with a card shop in Unity, is paused with its core systems built.',
+      'GGGoose, a team-building card roguelike in Unity, is paused with its core systems built.',
     ],
   },
   web: {

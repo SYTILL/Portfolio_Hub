@@ -87,11 +87,11 @@ export const MISSIONS: Mission[] = [
   {
     id: 'goose', focus: 'goose', side: 'l',
     meta: `Game · May – Dec 2025`,
-    title: 'Goose Game', one: 'A 2D wave-survival game with a card shop,\nbuilt in Unity.', status: 'Paused · core systems built, art unfinished',
+    title: 'GGGoose', one: 'A team-building card roguelike in Unity:\npick three characters, then buy upgrades\nthat make them work together.', status: 'Paused · core systems built, art unfinished',
     points: [
       '**Game loop**: title, lobby, battle, and game over, at 0.5×, 1×, or 2× speed',
       '**Wave combat**: enemy spawning and movement, pooled hitboxes, damage numbers',
-      '**Card system**: rarities, weighted card pools, 28 effect types, shop, inventory, collection',
+      '**Card system**: rarities, weighted pools, 28 effect types, upgrades that link characters, shop, inventory, collection',
       '**Unique characters**, each with its own attacks and skills',
       '**Status effects and stats**: 7 stacking effects and per-character stat sheets',
       '**Localization** with templated text, achievements, settings, and debug tools',

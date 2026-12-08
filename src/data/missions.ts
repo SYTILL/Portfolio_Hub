@@ -96,7 +96,7 @@ export const MISSIONS: Mission[] = [
       '**Status effects and stats**: 7 stacking effects and per-character stat sheets',
       '**Localization** with templated text, achievements, settings, and debug tools',
     ],
-    tiles: [['98', 'C# scripts'], ['~12,400', 'lines of code']],
+    tiles: [['98', 'C# scripts'], ['~12,400', 'lines of code'], ['0', 'lines written by AI']],
     // the art is unfinished, so a play session in the Unity editor leads, then the architecture diagram and the script tree (both drawn from the source)
     shots: { kind: 'wide', project: 'goose', files: ['v1.mp4', '1.webp', '2.webp'], aspect: 1710 / 980,
       captions: ['Gameplay in the Unity editor', 'System architecture', 'Script folders'] },

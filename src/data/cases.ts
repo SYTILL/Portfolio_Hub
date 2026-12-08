@@ -82,7 +82,7 @@ export const CASES: Record<string, CaseFile> = {
   },
 
   goose: {
-    role: 'Solo code, game design, UI design, and art direction · illustrations by a collaborator',
+    role: 'Solo code, written by hand without AI, plus game design, UI design, and art direction · illustrations by a collaborator',
     period: 'May – Dec 2025',
     built: [
       'Card and skill text from Unity Localization tables synced with Google Sheets, with 9 locales set up',

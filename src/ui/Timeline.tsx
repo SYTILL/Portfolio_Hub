@@ -1,0 +1,78 @@
+import { APPS, CATS, MON, byStart, ym, type Project } from '../data/projects';
+import { TRACKS } from '../data/tracks';
+import { useEffect, useRef } from 'react';
+import { MISSIONS } from '../data/missions';
+
+/**
+ * Every project on one sheet: a row each, in start order, with a bar over the months it was worked on.
+ * Bars run from `start` to `end`; work still going runs to this month and fades out to the right,
+ * and work without an end fills its start month. Featured projects are gold. Released tracks share one row of dots.
+ */
+const FEATURED = new Set(MISSIONS.map(m => m.id));
+const idx = (s: string) => +s.slice(0, 4) * 12 + +s.slice(5) - 1;
+const now = new Date();
+const NOW = now.getFullYear() * 12 + now.getMonth();
+const ROWS = [...APPS].sort(byStart);
+const FIRST = Math.min(...[...APPS, ...TRACKS].map(p => idx(p.start)));
+const LAST = Math.max(NOW, ...APPS.map(p => (p.end && p.end !== 'now' ? idx(p.end) : idx(p.start))));
+const N = LAST - FIRST + 1;
+const MONTHS = Array.from({ length: N }, (_, i) => FIRST + i);
+const span = (p: Project) => {
+  const a = idx(p.start), b = p.end === 'now' ? LAST : p.end ? idx(p.end) : a;
+  return { col: `${a - FIRST + 1} / ${b - FIRST + 2}`, on: p.end === 'now' };
+};
+const period = (p: Project) =>
+  p.end === 'now' ? `${ym(p.start)} – now` : p.end && p.end !== p.start ? `${ym(p.start)} – ${ym(p.end)}` : ym(p.start);
+
+export function Timeline() {
+  const grid = { '--n': N } as React.CSSProperties;
+  // On a narrow screen the sheet scrolls sideways; start at the recent end, where most of the work is.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (box.current) box.current.scrollLeft = box.current.scrollWidth; }, []);
+  return (
+    <>
+    <div className="tl" ref={box} role="table" aria-label="Projects by month">
+      <div className="tl-row tl-head" role="row">
+        <span className="tl-name" role="columnheader">Project</span>
+        <div className="tl-track" style={grid} role="columnheader">
+          {MONTHS.map(m => (m % 12 === 0 || m === FIRST) && (
+            <span key={m} className="tl-year" style={{ gridColumn: `${m - FIRST + 1} / span ${Math.min(12 - (m % 12), LAST - m + 1)}` }}>
+              {Math.floor(m / 12)}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="tl-body">
+        <div className="tl-grid" style={grid} aria-hidden="true">
+          {MONTHS.map(m => <i key={m} className={m % 12 === 0 ? 'y' : m % 3 === 0 ? 'q' : ''} />)}
+          <b className="tl-now" style={{ gridColumn: NOW - FIRST + 1 }}><span>Now</span></b>
+        </div>
+        {ROWS.map(p => {
+          const s = span(p);
+          return (
+            <div className={`tl-row${FEATURED.has(p.id) ? ' ft' : ''}`} role="row" key={p.id} title={`${p.name} · ${period(p)} · ${p.statusText}`}>
+              <span className="tl-name" role="rowheader">{p.name}<small>{CATS[p.cat].label}</small></span>
+              <div className="tl-track" style={grid} role="cell" aria-label={period(p)}>
+                <i className={`tl-bar${s.on ? ' on' : ''}`} style={{ gridColumn: s.col }} />
+              </div>
+            </div>
+          );
+        })}
+        <div className="tl-row tl-music" role="row">
+          <span className="tl-name" role="rowheader">Music<small>aonova</small></span>
+          <div className="tl-track" style={grid} role="cell" aria-label={`${TRACKS.length} tracks released`}>
+            {TRACKS.map(t => <i key={t.id} className="tl-dot" style={{ gridColumn: idx(t.start) - FIRST + 1 }} title={`${t.name} · ${ym(t.start)}`} />)}
+          </div>
+        </div>
+      </div>
+    </div>
+      <p className="tl-key">
+        <span><i className="tl-bar ft" />Featured above</span>
+        <span><i className="tl-bar" />Other work</span>
+        <span><i className="tl-bar on" />Still going</span>
+        <span><i className="tl-dot" />Track released</span>
+        <span className="tl-months">{MON[FIRST % 12]} {Math.floor(FIRST / 12)} – {MON[LAST % 12]} {Math.floor(LAST / 12)}</span>
+      </p>
+    </>
+  );
+}

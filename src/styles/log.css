@@ -128,6 +128,37 @@
 .log .mini .stack{margin-top:6px;gap:4px}
 .log .mini .stack span{font-size:12.5px;padding:1px 7px}
 
+/* timeline: every project as a bar over the months it was worked on */
+.log .tl{--nw:216px;display:grid;gap:2px;overflow-x:auto;padding-bottom:4px}
+.log .tl > *{min-width:720px}
+.log .tl-row{display:grid;grid-template-columns:var(--nw) minmax(0,1fr);align-items:center;min-height:25px}
+.log .tl-track{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:center;height:100%}
+.log .tl-name{position:sticky;left:0;z-index:2;align-self:stretch;align-items:center;display:flex;gap:8px;padding-right:12px;font-size:15px;line-height:1.2;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .tl-name small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.log .tl-row.ft .tl-name{color:var(--gold-hi)}
+.log .tl-head{min-height:28px;border-bottom:1px solid var(--line-soft)}
+.log .tl-head .tl-name{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.log .tl-year{grid-row:1;padding-left:6px;font-size:14px;letter-spacing:.1em;color:var(--gold);border-left:1px solid var(--line)}
+.log .tl-body{position:relative;display:grid;padding:6px 0}
+.log .tl-grid{position:absolute;inset:0 0 0 var(--nw);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:100%;pointer-events:none;min-width:0}
+.log .tl-grid > *{grid-row:1}
+.log .tl-grid i.q{border-left:1px dashed var(--line-soft)}
+.log .tl-grid i.y{border-left:1px solid var(--line)}
+.log .tl-now{position:relative;background:rgba(216,189,126,.1);border-inline:1px solid rgba(216,189,126,.35)}
+.log .tl-now span{position:absolute;bottom:-20px;left:50%;translate:-50% 0;font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.log .tl-row:not(.tl-head):hover{background:var(--row-hover)}
+.log .tl-bar{position:relative;display:block;height:9px;margin-inline:1px;border-radius:5px;background:rgba(166,196,232,.55)}
+.log .tl-row.ft .tl-bar,.log .tl-key .tl-bar.ft{background:var(--gold);box-shadow:0 0 10px rgba(216,189,126,.45)}
+.log .tl-bar.on{background:linear-gradient(90deg,rgba(166,196,232,.55) 60%,rgba(166,196,232,0))}
+.log .tl-row.ft .tl-bar.on,.log .tl-key .tl-bar.on{background:linear-gradient(90deg,var(--gold) 60%,rgba(216,189,126,0));box-shadow:none}
+.log .tl-dot{justify-self:center;width:9px;height:9px;rotate:45deg;background:var(--gold-hi);box-shadow:0 0 8px rgba(239,219,168,.6)}
+.log .tl-music{margin-top:6px;border-top:1px solid var(--line-soft);padding-top:6px}
+.log .tl-key{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;font-size:13.5px;color:var(--muted)}
+.log .tl-key span{display:inline-flex;align-items:center;gap:8px}
+.log .tl-key .tl-bar{width:28px}
+.log .tl-key .tl-months{margin-left:auto;letter-spacing:.06em}
+@media (max-width:760px){.log .tl{--nw:128px}.log .tl-name small{display:none}.log .tl-name{background:#111c34}}
+
 /* end of log: the camera has pulled back to the whole map */
 .log section.log-end{flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100vh;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 .log-end .eyebrow{margin-bottom:14px}

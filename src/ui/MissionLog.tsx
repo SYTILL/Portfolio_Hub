@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MAP_ENABLED, MS, T } from '../config';
 import { EXPERIENCE } from '../data/experience';
+import { Timeline } from './Timeline';
 import { PROFILE } from '../data/profile';
 import { CASES } from '../data/cases';
 import { MISSIONS, REST_IDS, REST_MORE, TRACK_BY_ID, type Mission } from '../data/missions';
@@ -208,6 +209,7 @@ const RAIL: [id: string, no: string, label: string][] = [
   ...MISSIONS.map((m, i): [string, string, string] => [`log-${m.id}`, String(i + 1).padStart(2, '0'), m.title]),
   ['log-exp', String(MISSIONS.length + 1).padStart(2, '0'), 'Experience'],
   ['log-rest', String(MISSIONS.length + 2).padStart(2, '0'), 'More projects'],
+  ['log-time', String(MISSIONS.length + 3).padStart(2, '0'), 'Timeline'],
   ['log-end', '∗', MAP_ENABLED ? 'Map' : 'Contact'],
 ];
 
@@ -380,6 +382,15 @@ export function MissionLog() {
               {MAP_ENABLED && <span className="st">On the map</span>}
             </article>
           </div>
+        </div>
+      </section>
+
+      {/* every project on one sheet, by the months it was worked on */}
+      <section id="log-time" className="c" data-focus="rest">
+        <div className="rest chart">
+          <h2>Timeline</h2>
+          <p>Every project by the months I worked on it.</p>
+          <Timeline />
         </div>
       </section>
 

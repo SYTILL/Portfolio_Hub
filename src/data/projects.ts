@@ -84,7 +84,7 @@ const WORK: Project[] = [
     one: 'The hub for my apps’ landing and policy pages', stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel', 'Google Analytics', 'Search Console', 'SEO'],
     points: ['Pages for seven products, each in its own visual style', 'Google Analytics and Search Console, with a sitemap for search'],
     links: [['Visit', 'https://bangusukdev.com']] },
-  { id: 'studio', name: 'Beonyeok Studio', cat: 'web', start: '2026-09', end: 'now', status: 'live', statusText: 'In use for Beonyeok',
+  { id: 'studio', name: 'Beonyeok Studio', cat: 'web', start: '2026-03', end: 'now', status: 'live', statusText: 'In use for Beonyeok',
     one: 'The internal tool that turns a song into Beonyeok lessons and YouTube videos', stack: ['React', 'TypeScript', 'Vite', 'Remotion', 'Flask', 'Supabase', 'YouTube Data API', 'LLM API'] },
   { id: 'bapago', name: 'Bapago', cat: 'web', start: '2025-01', end: '2025-07', status: 'proto', statusText: 'Team project · Frontend Lead',
     one: 'A swipe-based restaurant picker, built by a 7-person team at LikeLion UCI', stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Yelp Fusion API'],

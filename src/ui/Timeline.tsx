@@ -1,20 +1,20 @@
 import { APPS, CATS, MON, byStart, ym, type Project } from '../data/projects';
-import { TRACKS } from '../data/tracks';
 import { useEffect, useRef, useState } from 'react';
 import { MISSIONS } from '../data/missions';
 
 /**
  * Every project on one sheet: a row each, in start order, with a bar over the months it was worked on.
  * Bars run from `start` to `end`; work still going runs to this month and fades out to the right,
- * and work without an end fills its start month. Featured projects are gold. Released tracks share one row of dots.
+ * and work without an end fills its start month. Featured projects are gold. The last row is school, from returning to UC Irvine to graduation.
  */
 const FEATURED = new Set(MISSIONS.map(m => m.id));
+const SCHOOL = { start: '2025-01', end: '2026-12' };
 const idx = (s: string) => +s.slice(0, 4) * 12 + +s.slice(5) - 1;
 const now = new Date();
 const NOW = now.getFullYear() * 12 + now.getMonth();
 const ROWS = [...APPS].sort(byStart);
-const FIRST = Math.min(...[...APPS, ...TRACKS].map(p => idx(p.start)));
-const LAST = Math.max(NOW, ...APPS.map(p => (p.end && p.end !== 'now' ? idx(p.end) : idx(p.start))));
+const FIRST = Math.min(idx(SCHOOL.start), ...APPS.map(p => idx(p.start)));
+const LAST = Math.max(NOW, idx(SCHOOL.end), ...APPS.map(p => (p.end && p.end !== 'now' ? idx(p.end) : idx(p.start))));
 const N = LAST - FIRST + 1;
 const MONTHS = Array.from({ length: N }, (_, i) => FIRST + i);
 const span = (p: Project) => {
@@ -62,10 +62,10 @@ export function Timeline() {
             </div>
           );
         })}
-        <div className="tl-row tl-music" role="row">
-          <span className="tl-name" role="rowheader">Music<small>aonova</small></span>
-          <div className="tl-track" style={grid} role="cell" aria-label={`${TRACKS.length} tracks released`}>
-            {TRACKS.map(t => <i key={t.id} className="tl-dot" style={{ gridColumn: idx(t.start) - FIRST + 1 }} title={`${t.name} · ${ym(t.start)}`} />)}
+        <div className="tl-row tl-school" role="row" title={`UC Irvine, B.S. Computer Science · ${ym(SCHOOL.start)} – ${ym(SCHOOL.end)}`}>
+          <span className="tl-name" role="rowheader">UC Irvine<small>B.S. CS</small></span>
+          <div className="tl-track" style={grid} role="cell" aria-label={`${ym(SCHOOL.start)} – ${ym(SCHOOL.end)}`}>
+            <i className="tl-bar" style={{ gridColumn: `${idx(SCHOOL.start) - FIRST + 1} / ${idx(SCHOOL.end) - FIRST + 2}` }} />
           </div>
         </div>
       </div>
@@ -74,7 +74,7 @@ export function Timeline() {
         <span><i className="tl-bar ft" />Featured above</span>
         <span><i className="tl-bar" />Other work</span>
         <span><i className="tl-bar on" />Still going</span>
-        <span><i className="tl-dot" />Track released</span>
+        <span className="tl-k-school"><i className="tl-bar" />School</span>
         <span className="tl-months">{MON[FIRST % 12]} {Math.floor(FIRST / 12)} – {MON[LAST % 12]} {Math.floor(LAST / 12)}</span>
       </p>
     </>

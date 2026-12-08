@@ -8,7 +8,11 @@ import { MISSIONS } from '../data/missions';
  * and work without an end fills its start month. Featured projects are gold. The last row is school, from returning to UC Irvine to graduation.
  */
 const FEATURED = new Set(MISSIONS.map(m => m.id));
-const SCHOOL = { start: '2025-01', end: '2026-12' };
+// UC Irvine runs on quarters, with summers off: Winter Jan–Mar, Spring Apr–Jun, Fall Oct–Dec (from returning in 2025 to graduating).
+const QUARTERS: [name: string, start: string, end: string][] = [2025, 2026].flatMap(y => [
+  [`Winter ${y}`, `${y}-01`, `${y}-03`], [`Spring ${y}`, `${y}-04`, `${y}-06`], [`Fall ${y}`, `${y}-10`, `${y}-12`],
+] as [string, string, string][]);
+const SCHOOL = { start: QUARTERS[0][1], end: QUARTERS[QUARTERS.length - 1][2] };
 const idx = (s: string) => +s.slice(0, 4) * 12 + +s.slice(5) - 1;
 const now = new Date();
 const NOW = now.getFullYear() * 12 + now.getMonth();
@@ -62,10 +66,12 @@ export function Timeline() {
             </div>
           );
         })}
-        <div className="tl-row tl-school" role="row" title={`UC Irvine, B.S. Computer Science · ${ym(SCHOOL.start)} – ${ym(SCHOOL.end)}`}>
+        <div className="tl-row tl-school" role="row">
           <span className="tl-name" role="rowheader">UC Irvine<small>B.S. CS</small></span>
-          <div className="tl-track" style={grid} role="cell" aria-label={`${ym(SCHOOL.start)} – ${ym(SCHOOL.end)}`}>
-            <i className="tl-bar" style={{ gridColumn: `${idx(SCHOOL.start) - FIRST + 1} / ${idx(SCHOOL.end) - FIRST + 2}` }} />
+          <div className="tl-track" style={grid} role="cell" aria-label={`${QUARTERS.length} quarters, ${ym(SCHOOL.start)} – ${ym(SCHOOL.end)}`}>
+            {QUARTERS.map(([q, a, b]) => (
+              <i key={q} className="tl-bar" title={`UC Irvine · ${q}`} style={{ gridColumn: `${idx(a) - FIRST + 1} / ${idx(b) - FIRST + 2}` }} />
+            ))}
           </div>
         </div>
       </div>

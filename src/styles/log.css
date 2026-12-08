@@ -23,9 +23,9 @@
 .log-skip{position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:inline-flex;align-items:center;gap:8px;padding:7px 12px;font:inherit;font-size:14.5px;line-height:1;letter-spacing:.06em;color:var(--gold);background:linear-gradient(rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,rgba(13,21,40,.4);border:1px solid var(--line);cursor:pointer}
 /* contact links, always in the top-right corner (the map skip button moves under them when the map is on) */
 .log-reach{position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;padding:3px;border:1px solid var(--line);background:linear-gradient(rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,rgba(216,189,126,var(--grid-a,.07)) 1px,transparent 1px) 0 0/10px 10px,rgba(13,21,40,.55)}
-.log-reach a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:14px;line-height:1;letter-spacing:.06em;color:var(--sub);text-decoration:none;transition:color .2s ease,background-color .2s ease}
-.log-reach a:hover,.log-reach a:focus-visible{color:var(--gold-hi);background:rgba(216,189,126,.12)}
-.log-reach a + a{border-left:1px solid var(--line)}
+.log-reach :is(a,button){font:inherit;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:14px;line-height:1;letter-spacing:.06em;color:var(--sub);text-decoration:none;transition:color .2s ease,background-color .2s ease}
+.log-reach :is(a,button):hover,.log-reach :is(a,button):focus-visible{color:var(--gold-hi);background:rgba(216,189,126,.12)}
+.log-reach > * + *{border-left:1px solid var(--line)}
 .log-reach .arw{width:11px;height:11px}
 .log-reach ~ .log-skip{top:calc(58px + env(safe-area-inset-top,0px))}
 .log-skip:hover{color:var(--gold-hi);border-color:var(--gold);background-color:rgba(13,21,40,.6)}
@@ -128,8 +128,17 @@
 .log .mini .stack{margin-top:6px;gap:4px}
 .log .mini .stack span{font-size:12.5px;padding:1px 7px}
 
-/* timeline: every project as a bar over the months it was worked on */
-.log .tl{--nw:216px;display:grid;gap:2px;overflow-x:auto;padding-bottom:4px}
+/* timeline: a modal from the top bar, every project as a bar over the months it was worked on; no visible scrollbars */
+.tl-modal{width:min(1060px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;color:var(--ink);overflow:auto;scrollbar-width:none}
+.tl-modal::backdrop{background:rgba(5,9,20,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.tl-modal::-webkit-scrollbar,.log .tl::-webkit-scrollbar{display:none}
+.tl-modal .tl-in{padding:clamp(20px,2.6vw,30px);display:grid;gap:18px}
+.tl-modal .tl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.tl-modal h2{margin:0;font-weight:500;font-size:clamp(30px,3.6vw,42px);line-height:1.05}
+.tl-modal .tl-top p{margin:6px 0 0;color:var(--sub)}
+.tl-modal .tl-close{width:38px;height:38px;font:inherit;font-size:24px;line-height:1;color:var(--sub);background:none;border:1px solid var(--line);cursor:pointer}
+.tl-modal .tl-close:hover,.tl-modal .tl-close:focus-visible{color:var(--gold-hi);border-color:var(--gold)}
+.log .tl{--nw:216px;display:grid;gap:2px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .log .tl > *{min-width:720px}
 .log .tl-row{display:grid;grid-template-columns:var(--nw) minmax(0,1fr);align-items:center;min-height:25px}
 .log .tl-track{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:center;height:100%}
@@ -202,7 +211,7 @@
   .log .shots img{height:140px}
   .log .facts dd{font-size:34px}
   .log-skip{font-size:13.5px;padding:6px 10px}
-  .log-reach a{font-size:13px;padding:5px 8px}
+  .log-reach :is(a,button){font-size:13px;padding:5px 8px}
   .log-foot{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){.log .links.more{translate:none;transition-duration:0s}.log .rise,.log .begin .arw,.log .links .cta .arw{animation:none}.log,.cs .cs-ui,.log-rail .fill{transition:none}}

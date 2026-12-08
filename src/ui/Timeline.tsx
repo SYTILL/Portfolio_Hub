@@ -1,6 +1,6 @@
 import { APPS, CATS, MON, byStart, ym, type Project } from '../data/projects';
 import { TRACKS } from '../data/tracks';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MISSIONS } from '../data/missions';
 
 /**
@@ -28,7 +28,11 @@ export function Timeline() {
   const grid = { '--n': N } as React.CSSProperties;
   // On a narrow screen the sheet scrolls sideways; start at the recent end, where most of the work is.
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (box.current) box.current.scrollLeft = box.current.scrollWidth; }, []);
+  // (a frame later, once the modal is open and the sheet has a width)
+  useEffect(() => {
+    const id = requestAnimationFrame(() => { if (box.current) box.current.scrollLeft = box.current.scrollWidth; });
+    return () => cancelAnimationFrame(id);
+  }, []);
   return (
     <>
     <div className="tl" ref={box} role="table" aria-label="Projects by month">
@@ -73,6 +77,33 @@ export function Timeline() {
         <span><i className="tl-dot" />Track released</span>
         <span className="tl-months">{MON[FIRST % 12]} {Math.floor(FIRST / 12)} – {MON[LAST % 12]} {Math.floor(LAST / 12)}</span>
       </p>
+    </>
+  );
+}
+
+/** The "Timeline" button in the top bar, and the sheet it opens as a modal (Escape, the close button or a click outside closes it). */
+export function TimelineButton() {
+  const [open, setOpen] = useState(false);
+  const dlg = useRef<HTMLDialogElement>(null);
+  useEffect(() => { if (open) dlg.current?.showModal(); }, [open]);
+  return (
+    <>
+      <button type="button" aria-haspopup="dialog" onClick={() => setOpen(true)}>Timeline</button>
+      {open && (
+        <dialog className="tl-modal chart" ref={dlg} aria-labelledby="tl-title" onClose={() => setOpen(false)}
+          onClick={e => { if (e.target === e.currentTarget) dlg.current?.close(); }}>
+          <div className="tl-in">
+            <div className="tl-top">
+              <div>
+                <h2 id="tl-title">Timeline</h2>
+                <p>Every project by the months I worked on it.</p>
+              </div>
+              <button type="button" className="tl-close" onClick={() => dlg.current?.close()} aria-label="Close">×</button>
+            </div>
+            <Timeline />
+          </div>
+        </dialog>
+      )}
     </>
   );
 }

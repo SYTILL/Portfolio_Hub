@@ -109,7 +109,7 @@ function Card({ m, no, on, near }: { m: Mission; no: number; on: boolean; near: 
       <div className="p-text">
         <p className="eyebrow">{String(no).padStart(2, '0')} · {m.meta}</p>
         <h2>{m.title}</h2>
-        <p className="lede">{m.one}</p>
+        <p className="lede">{m.one.split('**').map((t, k) => (k % 2 ? <em key={k}>{t}</em> : t))}</p>
         {m.points && <ul className="pts">{m.points.map(p => <li key={p}>{p.split('**').map((t, k) => (k % 2 ? <b key={k}>{t}</b> : t))}</li>)}</ul>}
         {m.status && <span className="status">{m.status}</span>}
         {(m.tiles.length > 0 || m.growth) && <dl className="facts">

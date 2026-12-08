@@ -87,7 +87,7 @@ export const MISSIONS: Mission[] = [
   {
     id: 'goose', focus: 'goose', side: 'l',
     meta: `Game · May – Dec 2025`,
-    title: 'GGGoose', one: 'A team-building card roguelike in Unity:\npick three characters, then buy upgrades\nthat make them work together.', status: 'Paused · core systems built, art unfinished',
+    title: 'GGGoose', one: 'A team-building card roguelike in Unity:\npick **Three** **Goose** characters, then buy upgrades\nthat make them work together.', status: 'Paused · core systems built, art unfinished',
     points: [
       '**Game loop**: title, lobby, battle, and game over, at 0.5×, 1×, or 2× speed',
       '**Wave combat**: enemy spawning and movement, pooled hitboxes, damage numbers',

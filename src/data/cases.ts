@@ -93,6 +93,7 @@ export const CASES: Record<string, CaseFile> = {
       'Paused in Dec 2025: apps let me ship and learn from real users much faster than a game, and the illustrations depended on a collaborator’s time',
     ],
     shots: [
+      { file: 'v1.mp4', alt: 'A play session in the Unity editor: three characters fight a wave, then cards are bought in the shop and browsed in the collection', kind: 'window' },
       { file: '1.webp', alt: 'System architecture: the combat loop and the card shop loop meet at character stats', kind: 'window' },
       { file: '2.webp', alt: 'The game’s script folders, with every C# file and the line count of each folder', kind: 'window' },
     ],

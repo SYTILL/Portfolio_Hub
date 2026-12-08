@@ -97,8 +97,9 @@ export const MISSIONS: Mission[] = [
       '**Localization** with templated text, achievements, settings, and debug tools',
     ],
     tiles: [['98', 'C# scripts'], ['~12,400', 'lines of code']],
-    // no finished art yet, so the architecture diagram and the script tree (both drawn from the source) stand in for screenshots
-    shots: { kind: 'wide', project: 'goose', files: ['1.webp', '2.webp'], aspect: 2200 / 1380, captions: ['System architecture', 'Script folders'] },
+    // the art is unfinished, so a play session in the Unity editor leads, then the architecture diagram and the script tree (both drawn from the source)
+    shots: { kind: 'wide', project: 'goose', files: ['v1.mp4', '1.webp', '2.webp'], aspect: 1710 / 980,
+      captions: ['Gameplay in the Unity editor', 'System architecture', 'Script folders'] },
     stack: BYID.goose.stack,
     links: [],
     caseId: 'goose',

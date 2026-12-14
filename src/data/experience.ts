@@ -16,7 +16,7 @@ export const EXPERIENCE: Job[] = [
     company: 'WIDELOOK',
     where: 'South Korea',
     role: 'Freelance Software Developer',
-    period: 'Aug 2021; Jul 2024 – Dec 2024',
+    period: 'Jul 2024 – Dec 2024',
     about: 'An e-commerce reseller selling across Korean online marketplaces.',
     points: [
       '**5 Python tools** used in daily operations, cutting tasks that took 2–3 hours to about 5 minutes',

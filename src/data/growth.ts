@@ -1,6 +1,6 @@
 // Beonyeok's registered users over time: the cumulative count of Supabase profiles, sampled weekly.
-// Generated from profiles.created_at only (no other columns read), as of 2026-12-02. Regenerate to update.
-export const BEONYEOK_USERS_AS_OF = 'Dec 2, 2026';
+// Generated from profiles.created_at only (no other columns read), as of 2026-12-02. Last point (2026-12-17) is the total given by hand.
+export const BEONYEOK_USERS_AS_OF = 'Dec 17, 2026';
 export const BEONYEOK_USERS: [date: string, total: number][] = [
   ['2026-04-18', 1],
   ['2026-04-25', 15],
@@ -36,4 +36,5 @@ export const BEONYEOK_USERS: [date: string, total: number][] = [
   ['2026-11-21', 1768],
   ['2026-11-28', 1917],
   ['2026-12-02', 2028],
+  ['2026-12-17', 2432],
 ];
